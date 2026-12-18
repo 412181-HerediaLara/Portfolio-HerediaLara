@@ -1,0 +1,45 @@
+<nav class="navbar">
+  <a routerLink="/" class="nav-brand">
+    Lara<span class="text-y2k-cyan">Heredia</span>
+  </a>
+
+  <div class="nav-links">
+    <a routerLink="/" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Inicio
+    </a>
+    <a routerLink="/about" class="nav-link" routerLinkActive="active">
+      Acerca
+    </a>
+    <a routerLink="/projects" class="nav-link" routerLinkActive="active">
+      Proyectos
+    </a>
+    <a routerLink="/contact" class="nav-link" routerLinkActive="active">
+      Contacto
+    </a>
+  </div>
+
+  <button class="nav-toggle" (click)="toggleMenu()" aria-label="Toggle menu">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-y2k-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  </button>
+
+  <div class="absolute top-full left-0 w-full overflow-hidden" *ngIf="menuOpen()">
+    <div class="mobile-menu bg-white bg-opacity-90 backdrop-blur-sm border-y-2 border-y2k-pink rounded-b-2xl shadow-2xl">
+      <div class="mobile-menu-items">
+        <a routerLink="/" class="mobile-link" (click)="toggleMenu()" [routerLinkActive]="'active'" [routerLinkActiveOptions]="{ exact: true }">
+          Inicio
+        </a>
+        <a routerLink="/about" class="mobile-link" (click)="toggleMenu()" [routerLinkActive]="'active'">
+          Acerca
+        </a>
+        <a routerLink="/projects" class="mobile-link" (click)="toggleMenu()" [routerLinkActive]="'active'">
+          Proyectos
+        </a>
+        <a routerLink="/contact" class="mobile-link" (click)="toggleMenu()" [routerLinkActive]="'active'">
+          Contacto
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  :root {
+    --y2k-pink: #ff69b4;
+    --y2k-purple: #9370db;
+    --y2k-cyan: #00ffff;
+    --y2k-magenta: #ff00ff;
+    --y2k-neon: #00ff00;
+    --chrome-silver: #c0c0c0;
+    --chrome-gold: #d4af37;
+  }
+
+  body {
+    background: linear-gradient(135deg, #e6f3ff 0%, #f0e6ff 100%);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 16px;
+  }
+
+  .bg-y2k-pink { background-color: var(--y2k-pink) !important; }
+  .text-y2k-pink { color: var(--y2k-pink) !important; }
+  .bg-y2k-purple { background-color: var(--y2k-purple) !important; }
+  .text-y2k-purple { color: var(--y2k-purple) !important; }
+  .bg-y2k-cyan { background-color: var(--y2k-cyan) !important; }
+  .text-y2k-cyan { color: var(--y2k-cyan) !important; }
+  .bg-y2k-magenta { background-color: var(--y2k-magenta) !important; }
+  .text-y2k-magenta { color: var(--y2k-magenta) !important; }
+  .bg-y2k-neon { background-color: var(--y2k-neon) !important; }
+  .text-y2k-neon { color: var(--y2k-neon) !important; }
+  .bg-chrome-silver { background-color: var(--chrome-silver) !important; }
+  .text-chrome-silver { color: var(--chrome-silver) !important; }
+  .bg-chrome-gold { background-color: var(--chrome-gold) !important; }
+  .text-chrome-gold { color: var(--chrome-gold) !important; }
+
+  .shadow-y2k {
+    box-shadow: 
+      0 0 10px hsl(330, 100%, 60%),
+      0 0 20px hsl(330, 100%, 60%),
+      inset 0 0 10px hsl(330, 100%, 60%);
+  }
+
+  .glow-y2k {
+    text-shadow: 0 0 5px hsl(330, 100%, 60%), 0 0 10px hsl(330, 100%, 60%);
+  }
+
+  .border-y2k {
+    border: 2px dashed hsl(330, 100%, 60%);
+    border-radius: 10px;
+  }
+
+  .motion-blur {
+    filter: blur(1px);
+  }
+
+  .tracking-wider {
+    letter-spacing: 0.15em;
+  }
+
+  .rounded-full-custom {
+    border-radius: 9999px;
+  }
+
+  .overflow-hidden-y2k {
+    overflow: hidden;
+  }
+
+  .animate-spin-slow {
+    animation: spin 8s linear infinite;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .gradient-y2k {
+    background: linear-gradient(45deg, hsl(330, 100%, 60%), hsl(270, 100%, 60%), hsl(180, 100%, 50%));
+    background-size: 400% 400%;
+    animation: gradientShift 8s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+}

@@ -1,0 +1,35 @@
+.navbar {
+  @apply fixed top-0 left-0 w-full flex items-center justify-between px-6 py-4 bg-white bg-opacity-30 backdrop-blur-sm border-b-2 border-y2k-pink shadow-y2k z-50;
+}
+
+.nav-brand {
+  @apply text-2xl font-bold text-y2k-pink glow-y2k tracking-wider;
+}
+
+.nav-links {
+  @apply hidden md:flex gap-x-4;
+}
+
+.nav-link {
+  @apply px-3 py-2 rounded-full transition-all duration-300 font-semibold text-y2k-purple hover:text-y2k-pink hover:bg-y2k-pink hover:bg-opacity-20;
+}
+
+.nav-link.active {
+  @apply bg-y2k-pink bg-opacity-30 text-y2k-pink;
+}
+
+.nav-toggle {
+  @apply md:hidden p-2 rounded-full hover:bg-y2k-pink hover:bg-opacity-20 transition;
+}
+
+.mobile-menu {
+  @apply absolute top-full left-0 w-full bg-white bg-opacity-90 backdrop-blur-sm border-y-2 border-y2k-pink rounded-b-2xl shadow-2xl;
+}
+
+.mobile-menu-items {
+  @apply flex flex-col p-4 gap-2;
+}
+
+.mobile-link {
+  @apply px-4 py-3 rounded-full font-semibold text-y2k-purple hover:text-y2k-pink hover:bg-y2k-pink hover:bg-opacity-20 transition-all duration-300;
+}

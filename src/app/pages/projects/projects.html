@@ -1,0 +1,32 @@
+<section class="projects-section">
+  <div class="projects-container">
+    <h2 class="section-title">Mis Proyectos</h2>
+    
+    <div class="projects-grid">
+      <div class="project-card" *ngFor="let project of projects; trackBy: trackById">
+        <img 
+          [src]="project.image" 
+          [alt]="project.title" 
+          class="project-image"
+        />
+        <div class="project-content">
+          <h3 class="project-title">{{ project.title }}</h3>
+          <p class="project-description">{{ project.description }}</p>
+          
+          <div class="project-tech">
+            <span class="tech-badge" *ngFor="let tech of project.tech">{{ tech }}</span>
+          </div>
+          
+          <div class="project-links">
+            <a [href]="project.link" class="btn-project btn-primary-link">
+              Ver Proyecto
+            </a>
+            <a [href]="project.github" class="btn-project btn-secondary-link" target="_blank">
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
