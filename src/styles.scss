@@ -210,3 +210,102 @@
     scroll-behavior: auto !important;
   }
 }
+
+.project-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.project-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 85% 15%, rgba(74, 144, 226, 0.16), transparent 52%),
+              radial-gradient(circle at 10% 95%, rgba(30, 79, 182, 0.12), transparent 48%);
+  z-index: 0;
+}
+
+.project-banner > *:not([class*="hud-label"]):not(span) {
+  position: relative;
+  z-index: 1;
+}
+
+.banner-cobalt { background: linear-gradient(135deg, #1E4FB6, #0A0D14); }
+.banner-cyan { background: linear-gradient(135deg, #4A90E2, #121A2B); }
+.banner-indigo { background: linear-gradient(135deg, #4F46E5, #0A0D14); }
+.banner-slate { background: linear-gradient(135deg, #64748B, #0A0D14); }
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 9999px;
+  transition: all 0.25s ease;
+  border: 1px solid rgba(191, 217, 245, 0.22);
+}
+
+.action-btn-primary {
+  background: linear-gradient(90deg, #1E4FB6, #4A90E2);
+  color: var(--cream-100);
+  box-shadow: 0 0 20px rgba(30, 79, 182, 0.3);
+}
+
+.action-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(30, 79, 182, 0.5);
+}
+
+.action-btn:not(.action-btn-primary) {
+  background: rgba(18, 26, 43, 0.65);
+  color: var(--ice-200);
+}
+
+.action-btn:not(.action-btn-primary):hover {
+  background: rgba(30, 79, 182, 0.25);
+  transform: translateY(-2px);
+}
+
+.back-link {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.875rem;
+  color: var(--steel-300);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  transition: all 0.25s ease;
+}
+
+.back-link:hover {
+  color: var(--cyan-300);
+  background: rgba(155, 232, 242, 0.1);
+}
+
+.hero-card {
+  position: relative;
+  perspective: 1000px;
+}
+
+.hero-card-inner {
+  position: relative;
+  transition: transform 0.3s ease;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.toolkit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  background: rgba(18, 26, 43, 0.65);
+  border: 1px solid rgba(191, 217, 245, 0.22);
+  border-radius: 9999px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+}
