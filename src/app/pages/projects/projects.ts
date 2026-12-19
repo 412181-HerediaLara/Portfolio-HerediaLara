@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
@@ -26,7 +26,7 @@ export interface ProjectItem {
   templateUrl: './projects.html',
   styleUrls: ['./projects.scss']
 })
-export class ProjectsComponent {
+export class ProjectsComponent implements OnInit {
   private route = inject(ActivatedRoute);
 
   activeSlug = signal<string | null>(null);
@@ -109,7 +109,7 @@ export class ProjectsComponent {
     }
   ];
 
-  constructor() {
+  ngOnInit() {
     this.route.paramMap.subscribe(params => {
       this.activeSlug.set(params.get('slug'));
       if (typeof window !== 'undefined') {
