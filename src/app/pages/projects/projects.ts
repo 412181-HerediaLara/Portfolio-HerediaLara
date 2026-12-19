@@ -1,55 +1,126 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
-interface Project {
-  id: number;
+export interface ProjectItem {
+  slug: string;
+  code: string;
+  tag: string;
   title: string;
+  subtitle: string;
   description: string;
-  tech: string[];
-  image: string;
-  link: string;
-  github: string;
+  role: string;
+  context: string;
+  stack: string[];
+  highlights: string[];
+  github?: string;
+  demo?: string;
+  presentation?: string;
+  bannerClass: string;
 }
 
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './projects.html',
-  styleUrl: './projects.scss'
+  styleUrls: ['./projects.scss']
 })
 export class ProjectsComponent {
-  projects: Project[] = [
+  private route = inject(ActivatedRoute);
+
+  activeSlug = signal<string | null>(null);
+
+  projects: ProjectItem[] = [
     {
-      id: 1,
-      title: 'Portfolio Y2K Chrome',
-      description: 'Un portfolio interactivo con estilos Y2K y Dreamy Chrome, usando Angular 20 con Signals y Componentes Standalone.',
-      tech: ['Angular', 'TypeScript', 'Tailwind CSS 4', 'Node.js'],
-      image: 'https://images.unsplash.com/wallpapers?size=large&orientation=landscape',
-      link: '#',
-      github: 'https://github.com'
+      slug: 'aula-quest',
+      code: '01 / FEATURED',
+      tag: 'AI ENGINEERING · CASE STUDY',
+      title: 'AulaQuest',
+      subtitle: 'Plataforma educativa gamificada con LLM',
+      description:
+        'Proyecto grupal en un curso de 100 alumnos organizados en equipos de 10 por microservicio. Fui responsable del microservicio de LLM: ingesta multiformato, RAG con embeddings locales (e5-base, ONNX) y experiencias de IA contextual.',
+      role: 'Backend Developer · AI/LLM',
+      context: 'UTN FRC · Proyecto integrador grupal',
+      stack: ['Java 21', 'Spring Boot', 'Maven', 'Docker', 'Kafka', 'pgvector', 'ONNX', 'Angular'],
+      highlights: [
+        'RAG sobre archivos, imágenes, videos, links y repositorios de GitHub.',
+        'Embeddings locales (e5-base, ONNX) por relación costo-calidad, sin límite de uso y con datos fuera de la nube.',
+        'Chatbot, centro de ayuda con plantillas y "Mi cuaderno" estilo NotebookLM.'
+      ],
+      github: 'https://github.com/412181-HerediaLara/AulaQuest-LLM-microservice',
+      demo: 'https://youtu.be/KdUW7zKKMUc',
+      presentation: 'https://youtu.be/gnN83pAGz1g',
+      bannerClass: 'banner-cobalt'
     },
     {
-      id: 2,
-      title: 'App de Tareas Retro',
-      description: 'Aplicación de gestión de tareas con interfaz retro Y2K y animaciones fluídas.',
-      tech: ['Angular', 'RxJS', 'CSS Animations'],
-      image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?w=400&h=300&fit=crop',
-      link: '#',
-      github: 'https://github.com'
+      slug: 'pokemon-tcg',
+      code: '02 / ACADEMIC',
+      tag: 'FULL STACK · WEBHOOKS',
+      title: 'Pokemon TCG Online',
+      subtitle: 'Juego de cartas con jugabilidad online',
+      description:
+        'Proyecto académico grupal con jugabilidad online y webhooks, desarrollado con Java 21, Spring Boot 3.4 y Angular 21, apoyado en flujos de desarrollo asistidos por agentes de IA.',
+      role: 'Full Stack Developer',
+      context: 'UTN FRC · Proyecto académico grupal',
+      stack: ['Java 21', 'Spring Boot 3.4', 'Angular 21', 'Webhooks', 'Git'],
+      highlights: [
+        'Jugabilidad online en equipo con arquitectura backend/frontend separada.',
+        'Integración de eventos mediante webhooks.',
+        'Desarrollo ágil apoyado en agentes de IA.'
+      ],
+      bannerClass: 'banner-cyan'
     },
     {
-      id: 3,
-      title: 'Dashboard Neon',
-      description: 'Dashboard de administración con tema neon y efectos de brillo.',
-      tech: ['Angular', 'Chart.js', 'Tailwind CSS'],
-      image: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=400&h=300&fit=crop',
-      link: '#',
-      github: 'https://github.com'
+      slug: 'cine-entradas',
+      code: '03 / ACADEMIC',
+      tag: 'WEB · API INTEGRATION',
+      title: 'Sistema de venta de entradas de cine',
+      subtitle: 'Aplicación web conectada a API REST',
+      description:
+        'Aplicación web desarrollada con HTML, CSS y JavaScript que consume una API para la gestión de datos de funciones y entradas, integrada con Entity Framework.',
+      role: 'Web Developer',
+      context: 'UTN FRC · Proyecto académico',
+      stack: ['HTML', 'CSS', 'JavaScript', 'Entity Framework', 'REST API'],
+      highlights: [
+        'Consumo de API REST desde el frontend con JavaScript.',
+        'Persistencia y gestión de datos con Entity Framework.',
+        'Flujo completo de consulta y venta de entradas.'
+      ],
+      bannerClass: 'banner-indigo'
+    },
+    {
+      slug: 'gestion-sucursales',
+      code: '04 / ACADEMIC',
+      tag: 'DESKTOP · .NET',
+      title: 'Sistema de Gestión de Sucursales',
+      subtitle: 'Aplicación de escritorio (WinForms)',
+      description:
+        'Aplicación de escritorio desarrollada con .NET Framework y programación orientada a objetos para gestionar las sucursales de un salón de belleza, incluyendo base de datos y diseño de interfaces.',
+      role: 'Desktop Developer',
+      context: 'UTN FRC · Proyecto académico',
+      stack: ['C#', '.NET Framework', 'WinForms', 'POO', 'SQL'],
+      highlights: [
+        'Gestión de sucursales de un salón de belleza.',
+        'Modelado orientado a objetos y conexión a base de datos.',
+        'Diseño de interfaces de escritorio en Windows Forms.'
+      ],
+      bannerClass: 'banner-slate'
     }
   ];
 
-  trackById(index: number, item: Project): number {
-    return item.id;
+  constructor() {
+    this.route.paramMap.subscribe(params => {
+      this.activeSlug.set(params.get('slug'));
+      if (typeof window !== 'undefined') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  }
+
+  get activeProject(): ProjectItem | undefined {
+    const slug = this.activeSlug();
+    if (!slug) return undefined;
+    return this.projects.find(p => p.slug === slug);
   }
 }

@@ -1,40 +1,72 @@
-<section class="about-section">
-  <div class="about-container">
-    <img 
-      src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face" 
-      alt="Foto de perfil" 
-      class="profile-img"
-    />
-
-    <div class="profile-content">
-      <h2 class="section-title">Sobre Mí</h2>
-      
-      <p class="description">
-        Soy un desarrollador apasionado por el diseño web con un eye para el estilo Y2K y la estética Dreamy Chrome. 
-        Me encanta combinar creatividad con funcionalidad, creando experiencias digitales únicas y memorables.
+<div class="mx-auto max-w-[1120px] px-6 pb-20 pt-12 md:pt-20">
+  <section class="grid grid-cols-1 items-center gap-10 md:grid-cols-12">
+    <div class="md:col-span-8">
+      <p class="hud-label animate-fade-up flex items-center gap-2 text-sky-500">
+        <span class="status-dot"></span>
+        01 / ABOUT
       </p>
 
-      <div class="info-grid">
-        <div class="info-item">
-          <div class="info-label">Nombre</div>
-          <div class="info-value">Lara Heredia</div>
-        </div>
-        <div class="info-item">
-          <div class="info-label">Especialidad</div>
-          <div class="info-value">Desarrollo Full Stack</div>
-        </div>
-      </div>
+      <h1 class="animate-fade-up delay-1 mt-4 font-display text-4xl font-bold leading-tight tracking-tight text-cream-100 sm:text-5xl">
+        La persona detr&aacute;s del c&oacute;digo.
+      </h1>
 
-      <div class="info-grid">
-        <div class="info-item">
-          <div class="info-label">Tecnologías</div>
-          <div class="info-value">Angular, TypeScript, JavaScript, Tailwind CSS</div>
-        </div>
-        <div class="info-item">
-          <div class="info-label">Ubicación</div>
-          <div class="info-value">Argentina</div>
-        </div>
+      <p class="animate-fade-up delay-2 mt-5 max-w-2xl text-sm leading-relaxed text-steel-300 sm:text-base">
+        Soy <strong>Lara Jazm&iacute;n Heredia</strong>, estudiante de la Tecnicatura en Programaci&oacute;n
+        en la Universidad Tecnol&oacute;gica Nacional (Facultad Regional C&oacute;rdoba). Ya finalic&eacute;
+        el cursado de todas las materias (4to cuatrimestre de 3er a&ntilde;o) y estoy en la etapa final
+        de realizaci&oacute;n y presentaci&oacute;n de tesis.
+      </p>
+    </div>
+
+    <div class="animate-fade-up delay-2 flex justify-center md:col-span-4 md:justify-end">
+      <div class="rounded-2xl border border-ice-200/20 bg-ink-800/70 p-2.5 shadow-[0_20px_48px_rgba(10,13,20,0.6)]">
+        <img
+          src="assets/lara-profile.jpg"
+          alt="Lara Jazmín Heredia"
+          class="h-56 w-56 rounded-xl object-cover"
+        />
       </div>
     </div>
+  </section>
+
+  <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+    <article class="chrome-card animate-fade-up delay-2 p-6">
+      <p class="hud-label text-sky-500">EXPERIENCE</p>
+      <h2 class="mt-3 font-display text-xl font-semibold text-cream-100">Acad&eacute;mica</h2>
+      <p class="mt-2 text-xs leading-relaxed text-steel-300">
+        Actualmente no cuento con experiencia laboral previa; mi experiencia proviene de proyectos
+        acad&eacute;micos grupales e individuales con enfoque real en backend, APIs, testing e IA aplicada.
+      </p>
+    </article>
+
+    <article class="chrome-card animate-fade-up delay-3 p-6">
+      <p class="hud-label text-sky-500">PROCESS</p>
+      <h2 class="mt-3 font-display text-xl font-semibold text-cream-100">C&oacute;mo trabajo</h2>
+      <p class="mt-2 font-mono text-[11px] leading-relaxed text-ice-200">
+        explorar &rarr; dise&ntilde;ar &rarr; construir &rarr; testear &rarr; iterar
+      </p>
+      <p class="mt-2 text-xs leading-relaxed text-steel-300">
+        Priorizo c&oacute;digo limpio, trabajo en equipo, adaptabilidad, buena comunicaci&oacute;n y testing.
+      </p>
+    </article>
+
+    <article class="chrome-card animate-fade-up delay-4 p-6">
+      <p class="hud-label text-sky-500">LANGUAGES &amp; FOCUS</p>
+      <ul class="mt-3 space-y-2 text-sm text-cream-100">
+        <li class="flex items-center gap-2"><span class="text-cyan-300">&#10022;</span> Espa&ntilde;ol nativo</li>
+        <li class="flex items-center gap-2"><span class="text-cyan-300">&#10022;</span> Ingl&eacute;s B2 (oral y escrito)</li>
+        <li class="flex items-center gap-2"><span class="text-cyan-300">&#10022;</span> C&oacute;rdoba, Argentina</li>
+      </ul>
+    </article>
   </div>
-</section>
+
+  <div class="chrome-card mt-8 flex flex-col items-center justify-between gap-6 p-8 sm:flex-row">
+    <div>
+      <p class="hud-label text-sky-500">AVAILABILITY</p>
+      <p class="mt-2 font-display text-lg font-semibold text-cream-100">
+        Buscando un rol trainee / junior para aportar combinando desarrollo de software e IA.
+      </p>
+    </div>
+    <img src="assets/chrome-star.jpg" alt="" class="animate-sparkle h-20 w-20 object-contain mix-blend-screen" />
+  </div>
+</div>

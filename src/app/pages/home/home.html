@@ -1,34 +1,262 @@
-<section class="home-section">
-  <div class="hero-content">
-    <h1 class="hero-title">
-      Bienvenido<span class="text-y2k-cyan"> al Mundo Y2K</span>
-    </h1>
-    <p class="hero-subtitle">
-      Diseño Dreamy Chrome con Estilo Retro-Futurista
-    </p>
-    
-    <div class="cta-buttons">
-      <a routerLink="/projects" class="btn-primary btn-primary-primary">
-        Ver Proyectos
-      </a>
-      <a routerLink="/about" class="btn-primary btn-primary-secondary">
-        Conocer Más
+<div class="mx-auto max-w-[1120px] px-6 pb-16 pt-12 md:pt-20">
+  <!-- HERO -->
+  <section class="grid grid-cols-1 items-center gap-12 md:grid-cols-12">
+    <div class="md:col-span-7 lg:col-span-8">
+      <p class="hud-label animate-fade-up flex items-center gap-2 text-sky-500">
+        <span class="status-dot"></span>
+        SOFTWARE DEVELOPER / TRAINEE &middot; JUNIOR
+      </p>
+
+      <h1 class="animate-fade-up delay-1 mt-5 font-display text-5xl font-bold leading-[0.98] tracking-tight text-cream-100 sm:text-6xl lg:text-7xl">
+        Hi, I'm Lara.<br />
+        I build things for<br />
+        the digital world.
+      </h1>
+
+      <p class="animate-fade-up delay-2 mt-6 max-w-lg text-sm leading-relaxed text-steel-300 sm:text-base">
+        Estudiante de Programaci&oacute;n en UTN C&oacute;rdoba (cursado finalizado, etapa de tesis).
+        Desarrollo software con curiosidad, criterio y foco en backend e IA aplicada.
+      </p>
+
+      <div class="animate-fade-up delay-3 mt-8 flex flex-wrap items-center gap-4">
+        <a routerLink="/projects" class="cta-primary">
+          View Projects <span aria-hidden="true">&#8599;</span>
+        </a>
+        <a routerLink="/contact" class="cta-ghost">
+          Contact Me <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+
+      <p class="animate-fade-up delay-4 mt-14 font-mono text-[10px] tracking-[0.18em] text-steel-300/60">
+        SCROLL TO EXPLORE &darr;
+      </p>
+    </div>
+
+    <!-- Collectible Chrome Sparkle Card -->
+    <div class="animate-fade-up delay-2 flex justify-center md:col-span-5 md:justify-end lg:col-span-4">
+      <div class="hero-card">
+        <div class="hero-card-inner">
+          <img
+            src="assets/chrome-sparkle.jpg"
+            alt="Destello cromado"
+            class="animate-sparkle h-36 w-36 object-contain mix-blend-screen"
+          />
+          <div class="mt-auto flex w-full items-center justify-between pt-6 font-mono text-[10px] tracking-[0.14em] text-ice-200/80">
+            <span class="flex items-center gap-1.5">
+              <span class="status-dot"></span>
+              SYSTEM ONLINE
+            </span>
+            <span>00:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="my-20 border-ice-200/10" />
+
+  <!-- 01 / ABOUT -->
+  <section id="about" class="grid grid-cols-1 items-start gap-8 md:grid-cols-12">
+    <div class="md:col-span-7">
+      <p class="hud-label text-sky-500">01 / ABOUT</p>
+      <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-cream-100 sm:text-4xl">
+        A little about me
+      </h2>
+      <p class="mt-4 max-w-lg text-sm leading-relaxed text-steel-300">
+        Termin&eacute; el cursado de la Tecnicatura en Programaci&oacute;n en la Universidad
+        Tecnol&oacute;gica Nacional (Facultad Regional C&oacute;rdoba) y actualmente estoy en la etapa
+        final de tesis. Trabajo en proyectos acad&eacute;micos combinando Java, Spring Boot, Angular
+        e IA aplicada.
+      </p>
+    </div>
+
+    <div class="md:col-span-5">
+      <div class="chrome-card p-6">
+        <p class="hud-label text-sky-500">CURRENTLY EXPLORING</p>
+        <ul class="mt-4 space-y-2.5 text-sm text-cream-100">
+          <li class="flex items-center gap-2.5">
+            <span class="text-cyan-300">&#10022;</span> Backend systems &amp; RAG/LLM
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="text-cyan-300">&#10022;</span> Frontend experiences
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="text-cyan-300">&#10022;</span> Testing &amp; clean code
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="my-20 border-ice-200/10" />
+
+  <!-- 02 / SELECTED WORK -->
+  <section id="work">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <p class="hud-label text-sky-500">02 / SELECTED WORK</p>
+        <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-cream-100 sm:text-4xl">
+          Selected projects
+        </h2>
+      </div>
+      <a routerLink="/projects" class="font-mono text-[11px] uppercase tracking-[0.14em] text-ice-200 transition-colors hover:text-cyan-300">
+        View all &#8599;
       </a>
     </div>
 
-    <div class="statistics">
-      <div class="stat-card">
-        <div class="stat-number">05+</div>
-        <div class="stat-label">Años de Experiencia</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number">20+</div>
-        <div class="stat-label">Proyectos Completados</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number">100%</div>
-        <div class="stat-label">Calidad Y2K</div>
-      </div>
+    <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+      <!-- AulaQuest -->
+      <a routerLink="/projects/aula-quest" class="chrome-card group block overflow-hidden p-4 no-underline">
+        <div class="project-banner banner-cobalt">
+          <span class="hud-label text-[10px] text-ice-200/90">01 / FEATURED</span>
+          <img
+            src="assets/chrome-sparkle.jpg"
+            alt=""
+            class="h-14 w-14 object-contain opacity-90 mix-blend-screen transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
+          />
+        </div>
+        <div class="px-2 pb-2 pt-5">
+          <h3 class="font-display text-lg font-bold text-cream-100 transition-colors group-hover:text-cyan-300">
+            AulaQuest
+          </h3>
+          <p class="mt-1.5 text-xs text-steel-300">
+            Plataforma educativa gamificada &middot; Microservicio LLM/RAG
+          </p>
+          <p class="mt-4 font-mono text-[10px] tracking-[0.1em] text-periwinkle-300">
+            JAVA &middot; DOCKER &middot; RAG &middot; ONNX
+          </p>
+        </div>
+      </a>
+
+      <!-- Pokemon TCG Online -->
+      <a routerLink="/projects/pokemon-tcg" class="chrome-card group block overflow-hidden p-4 no-underline">
+        <div class="project-banner banner-cyan">
+          <span class="hud-label text-[10px] text-ice-200/90">02 / ACADEMIC</span>
+          <img
+            src="assets/chrome-sparkle.jpg"
+            alt=""
+            class="h-14 w-14 object-contain opacity-90 mix-blend-screen transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6"
+          />
+        </div>
+        <div class="px-2 pb-2 pt-5">
+          <h3 class="font-display text-lg font-bold text-cream-100 transition-colors group-hover:text-cyan-300">
+            Pokemon TCG Online
+          </h3>
+          <p class="mt-1.5 text-xs text-steel-300">
+            Proyecto grupal con jugabilidad online y webhooks
+          </p>
+          <p class="mt-4 font-mono text-[10px] tracking-[0.1em] text-periwinkle-300">
+            JAVA 21 &middot; SPRING BOOT &middot; ANGULAR
+          </p>
+        </div>
+      </a>
+
+      <!-- Sistema de venta de entradas de cine -->
+      <a routerLink="/projects/cine-entradas" class="chrome-card group block overflow-hidden p-4 no-underline">
+        <div class="project-banner banner-indigo">
+          <span class="hud-label text-[10px] text-ice-200/90">03 / ACADEMIC</span>
+          <img
+            src="assets/chrome-sparkle.jpg"
+            alt=""
+            class="h-14 w-14 object-contain opacity-90 mix-blend-screen transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
+          />
+        </div>
+        <div class="px-2 pb-2 pt-5">
+          <h3 class="font-display text-lg font-bold text-cream-100 transition-colors group-hover:text-cyan-300">
+            Entradas de Cine
+          </h3>
+          <p class="mt-1.5 text-xs text-steel-300">
+            Aplicaci&oacute;n web conectada a API con Entity Framework
+          </p>
+          <p class="mt-4 font-mono text-[10px] tracking-[0.1em] text-periwinkle-300">
+            HTML &middot; CSS &middot; JS &middot; EF
+          </p>
+        </div>
+      </a>
     </div>
-  </div>
-</section>
+  </section>
+
+  <hr class="my-20 border-ice-200/10" />
+
+  <!-- 03 / TOOLKIT -->
+  <section id="toolkit">
+    <p class="hud-label text-sky-500">03 / TOOLKIT</p>
+    <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-cream-100 sm:text-4xl">
+      Tools I work with
+    </h2>
+
+    <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+      <span class="toolkit-pill gap-2">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="" class="h-4 w-4" />
+        Java
+      </span>
+      <span class="toolkit-pill gap-2">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="" class="h-4 w-4" />
+        Spring Boot
+      </span>
+      <span class="toolkit-pill gap-2">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angular/angular-original.svg" alt="" class="h-4 w-4" />
+        Angular
+      </span>
+      <span class="toolkit-pill gap-2">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" class="h-4 w-4" />
+        TypeScript
+      </span>
+      <span class="toolkit-pill gap-2">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="" class="h-4 w-4" />
+        Docker
+      </span>
+      <span class="toolkit-pill gap-2">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" class="h-4 w-4" />
+        SQL
+      </span>
+      <span class="toolkit-pill gap-2">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apachekafka/apachekafka-original.svg" alt="" class="h-4 w-4 invert" />
+        Kafka
+      </span>
+      <span class="toolkit-pill gap-2">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/junit/junit-original.svg" alt="" class="h-4 w-4" />
+        JUnit
+      </span>
+      <span class="toolkit-pill gap-2">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" class="h-4 w-4" />
+        Git
+      </span>
+      <span class="toolkit-pill gap-2">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" alt="" class="h-4 w-4" />
+        C# / .NET
+      </span>
+      <span class="toolkit-pill gap-2">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" class="h-4 w-4" />
+        HTML / CSS
+      </span>
+      <span class="toolkit-pill gap-2">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swagger/swagger-original.svg" alt="" class="h-4 w-4" />
+        REST API
+      </span>
+    </div>
+  </section>
+
+  <hr class="my-20 border-ice-200/10" />
+
+  <!-- 04 / CONTACT -->
+  <section id="contact" class="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+    <div>
+      <p class="hud-label text-sky-500">04 / CONTACT</p>
+      <h2 class="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-cream-100 sm:text-4xl">
+        Have a good idea?<br />
+        Let's make it real.
+      </h2>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-6 font-mono text-[11px] uppercase tracking-[0.14em]">
+      <a href="mailto:laraheredia2005@gmail.com" class="social-link">Email &#8599;</a>
+      <a href="https://github.com/412181-HerediaLara" target="_blank" rel="noopener" class="social-link">GitHub &#8599;</a>
+      <a href="https://www.linkedin.com/in/lara-jazmin-heredia/" target="_blank" rel="noopener" class="social-link">LinkedIn &#8599;</a>
+    </div>
+  </section>
+
+  <footer class="mt-16 border-t border-ice-200/10 pt-6 font-mono text-[10px] uppercase tracking-[0.14em] text-steel-300/60">
+    &copy; 2026 LARA JAZMIN HEREDIA &middot; MADE WITH CURIOSITY &amp; A LITTLE CHROME
+  </footer>
+</div>

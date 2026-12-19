@@ -1,66 +1,73 @@
-.projects-section {
-  @apply min-h-screen py-20 px-6;
-  background: linear-gradient(135deg, #f5f7ff 0%, #e6e6ff 100%);
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #BFD9F5;
+  background: rgba(18, 26, 43, 0.75);
+  border: 1px solid rgba(191, 217, 245, 0.22);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
-.projects-container {
-  @apply max-w-6xl mx-auto;
+.action-btn:hover {
+  border-color: rgba(155, 232, 242, 0.45);
+  color: #F2EFE8;
+  background: rgba(30, 79, 182, 0.25);
+  transform: translateY(-1px);
 }
 
-.section-title {
-  @apply text-4xl font-bold mb-12 text-center text-y2k-purple glow-y2k;
+.action-btn-primary {
+  background: rgba(30, 79, 182, 0.55);
+  border-color: rgba(155, 232, 242, 0.35);
+  color: #F2EFE8;
 }
 
-.projects-grid {
-  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8;
+.action-btn-primary:hover {
+  background: rgba(30, 79, 182, 0.8);
 }
 
-.project-card {
-  @apply bg-white bg-opacity-80 backdrop-blur rounded-2xl overflow-hidden shadow-y2k border border-y2k-pink border-opacity-20;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+.back-link {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8FA8D8;
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
-.project-card:hover {
-  @apply transform hover:scale-105 shadow-2xl;
-  box-shadow: 0 0 30px rgba(255, 105, 180, 0.4);
+.back-link:hover {
+  color: #9BE8F2;
 }
 
-.project-image {
-  @apply w-full h-48 object-cover;
+.project-banner {
+  height: 124px;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border: 1px solid rgba(191, 217, 245, 0.12);
 }
 
-.project-content {
-  @apply p-6;
+.banner-cobalt {
+  background: linear-gradient(135deg, #1E4FB6 0%, #15367A 100%);
 }
 
-.project-title {
-  @apply text-2xl font-bold mb-3 text-y2k-purple;
+.banner-cyan {
+  background: linear-gradient(135deg, #1F4E6E 0%, #142F49 100%);
 }
 
-.project-description {
-  @apply text-gray-600 mb-4 text-sm;
+.banner-indigo {
+  background: linear-gradient(135deg, #273A6B 0%, #16213F 100%);
 }
 
-.project-tech {
-  @apply flex flex-wrap gap-2 mb-4;
-}
-
-.tech-badge {
-  @apply px-3 py-1 text-xs font-semibold rounded-full bg-y2k-pink bg-opacity-20 text-y2k-pink;
-}
-
-.project-links {
-  @apply flex gap-3;
-}
-
-.btn-project {
-  @apply px-4 py-2 rounded-full font-medium text-sm transition-all duration-300;
-}
-
-.btn-primary-link {
-  @apply bg-y2k-pink text-white hover:bg-red-500;
-}
-
-.btn-secondary-link {
-  @apply border border-y2k-purple text-y2k-purple hover:bg-y2k-purple hover:text-white;
+.banner-slate {
+  background: linear-gradient(135deg, #1C2B47 0%, #111A2C 100%);
 }

@@ -1,56 +1,126 @@
-.home-section {
-  @apply min-h-screen flex items-center justify-center pt-20 px-6;
-  background: linear-gradient(135deg, #ff69b4 0%, #9370db 50%, #00ffff 100%);
-  background-size: 400% 400%;
-  animation: gradientShift 8s ease infinite;
+.hero-card {
+  width: 260px;
+  padding: 14px;
+  border-radius: 22px;
+  background: rgba(18, 26, 43, 0.72);
+  border: 1px solid rgba(191, 217, 245, 0.14);
+  box-shadow:
+    0 24px 54px rgba(10, 13, 20, 0.65),
+    0 0 40px rgba(30, 79, 182, 0.18);
+  transition: transform 0.35s ease, border-color 0.35s ease;
 }
 
-@keyframes gradientShift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+.hero-card:hover {
+  transform: translateY(-4px) rotate(0.6deg);
+  border-color: rgba(155, 232, 242, 0.35);
 }
 
-.hero-content {
-  @apply text-center max-w-4xl;
+.hero-card-inner {
+  height: 310px;
+  border-radius: 14px;
+  padding: 1.5rem 1.25rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(74, 144, 226, 0.45), transparent 60%),
+    linear-gradient(160deg, #1E4FB6 0%, #153A8A 55%, #0E2356 100%);
+  border: 1px solid rgba(191, 217, 245, 0.18);
 }
 
-.hero-title {
-  @apply text-6xl md:text-8xl font-bold mb-6 text-white glow-y2k tracking-wider;
+.cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 9999px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #F2EFE8;
+  background: #1E4FB6;
+  border: 1px solid rgba(155, 232, 242, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.hero-subtitle {
-  @apply text-2xl md:text-3xl mb-8 text-white/90;
+.cta-primary:hover {
+  background: #2760D6;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(30, 79, 182, 0.45);
 }
 
-.cta-buttons {
-  @apply flex flex-col md:flex-row gap-4 justify-center mb-12;
+.cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 0.6rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #B9C2D0;
+  transition: color 0.2s ease;
 }
 
-.btn-primary {
-  @apply px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 shadow-y2k hover:scale-105 hover:shadow-2xl;
+.cta-ghost:hover {
+  color: #9BE8F2;
 }
 
-.btn-primary-primary {
-  @apply bg-y2k-pink text-white hover:bg-red-500;
+.project-banner {
+  height: 118px;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border: 1px solid rgba(191, 217, 245, 0.12);
 }
 
-.btn-primary-secondary {
-  @apply bg-transparent border-2 border-white text-white hover:bg-white hover:text-y2k-pink;
+.banner-cobalt {
+  background: linear-gradient(135deg, #1E4FB6 0%, #15367A 100%);
 }
 
-.statistics {
-  @apply grid grid-cols-1 md:grid-cols-3 gap-8 mt-16;
+.banner-cyan {
+  background: linear-gradient(135deg, #1F4E6E 0%, #142F49 100%);
 }
 
-.stat-card {
-  @apply bg-white bg-opacity-20 backdrop-blur rounded-2xl p-6 text-center border border-y2k-pink border-opacity-30;
+.banner-indigo {
+  background: linear-gradient(135deg, #273A6B 0%, #16213F 100%);
 }
 
-.stat-number {
-  @apply text-4xl font-bold text-y2k-pink mb-2;
+.toolkit-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1rem;
+  border-radius: 9999px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #BFD9F5;
+  background: rgba(18, 26, 43, 0.72);
+  border: 1px solid rgba(191, 217, 245, 0.14);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
 }
 
-.stat-label {
-  @apply text-white font-semibold;
+.toolkit-pill:hover {
+  border-color: rgba(155, 232, 242, 0.4);
+  background: rgba(30, 79, 182, 0.24);
+  color: #F2EFE8;
+  transform: translateY(-2px);
+}
+
+.social-link {
+  color: #BFD9F5;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.social-link:hover {
+  color: #9BE8F2;
 }

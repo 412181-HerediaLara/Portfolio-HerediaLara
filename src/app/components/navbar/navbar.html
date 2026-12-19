@@ -1,45 +1,47 @@
 <nav class="navbar">
-  <a routerLink="/" class="nav-brand">
-    Lara<span class="text-y2k-cyan">Heredia</span>
-  </a>
+  <div class="navbar-inner">
+    <a routerLink="/" class="nav-brand">
+      <span>LARA</span>
+      <span class="brand-star" aria-hidden="true">✦</span>
+      <span>HEREDIA</span>
+    </a>
 
-  <div class="nav-links">
-    <a routerLink="/" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-      Inicio
-    </a>
-    <a routerLink="/about" class="nav-link" routerLinkActive="active">
-      Acerca
-    </a>
-    <a routerLink="/projects" class="nav-link" routerLinkActive="active">
-      Proyectos
-    </a>
-    <a routerLink="/contact" class="nav-link" routerLinkActive="active">
-      Contacto
-    </a>
+    <div class="nav-links">
+      <a routerLink="/" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Overview
+      </a>
+      <a routerLink="/projects" class="nav-link" routerLinkActive="active">
+        Projects
+      </a>
+      <a routerLink="/about" class="nav-link" routerLinkActive="active">
+        About
+      </a>
+      <a routerLink="/contact" class="nav-link" routerLinkActive="active">
+        Contact
+      </a>
+    </div>
+
+    <span class="nav-meta">CASE 01 / 2026</span>
+
+    <button class="nav-toggle" (click)="toggleMenu()" aria-label="Toggle menu">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
   </div>
 
-  <button class="nav-toggle" (click)="toggleMenu()" aria-label="Toggle menu">
-    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-y2k-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-    </svg>
-  </button>
-
-  <div class="absolute top-full left-0 w-full overflow-hidden" *ngIf="menuOpen()">
-    <div class="mobile-menu bg-white bg-opacity-90 backdrop-blur-sm border-y-2 border-y2k-pink rounded-b-2xl shadow-2xl">
-      <div class="mobile-menu-items">
-        <a routerLink="/" class="mobile-link" (click)="toggleMenu()" [routerLinkActive]="'active'" [routerLinkActiveOptions]="{ exact: true }">
-          Inicio
-        </a>
-        <a routerLink="/about" class="mobile-link" (click)="toggleMenu()" [routerLinkActive]="'active'">
-          Acerca
-        </a>
-        <a routerLink="/projects" class="mobile-link" (click)="toggleMenu()" [routerLinkActive]="'active'">
-          Proyectos
-        </a>
-        <a routerLink="/contact" class="mobile-link" (click)="toggleMenu()" [routerLinkActive]="'active'">
-          Contacto
-        </a>
-      </div>
-    </div>
+  <div class="mobile-menu" *ngIf="menuOpen()">
+    <a routerLink="/" class="mobile-link" (click)="toggleMenu()" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Overview
+    </a>
+    <a routerLink="/projects" class="mobile-link" (click)="toggleMenu()" routerLinkActive="active">
+      Projects
+    </a>
+    <a routerLink="/about" class="mobile-link" (click)="toggleMenu()" routerLinkActive="active">
+      About
+    </a>
+    <a routerLink="/contact" class="mobile-link" (click)="toggleMenu()" routerLinkActive="active">
+      Contact
+    </a>
   </div>
 </nav>
