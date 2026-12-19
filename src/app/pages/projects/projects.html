@@ -322,8 +322,9 @@
           SELECTED WORK &middot; {{ activeProject.tag }}
         </p>
 
-        <h1 class="animate-fade-up delay-1 mt-4 font-display text-5xl font-bold leading-[0.98] tracking-tight sm:text-6xl lg:text-7xl">
-          <span class="text-cream-100">{{ activeProject.title }}</span>
+        <h1 class="animate-fade-up delay-1 font-display text-4xl font-bold leading-tight text-cream-100 sm:text-5xl">
+          <span class="block sm:inline">{{ activeProject.code }}</span>
+          <span class="block sm:inline text-cyan-300"> {{ activeProject.title }}</span>
         </h1>
 
         <p class="animate-fade-up delay-2 mt-6 max-w-xl text-sm leading-relaxed text-steel-300 sm:text-base">
@@ -352,73 +353,73 @@
 
     <hr class="my-20 border-ice-200/10" />
 
-    <!-- STACK OVERVIEW -->
-    <section id="stack">
-      <p class="hud-label text-sky-500">01 / TECH STACK</p>
-      <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-cream-100 sm:text-4xl">
-        Technologies used
-      </h2>
-
-      <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="chrome-card p-6 text-center">
-          <p class="hud-label text-sky-500">CORE</p>
-          <h3 class="mt-3 font-display text-lg font-semibold text-cream-100">{{ activeProject.stack[0] }}</h3>
-          <p class="mt-2 text-xs text-steel-300">{{ activeProject.stack[1] }}</p>
-        </div>
-
-        <div class="chrome-card p-6 text-center">
-          <p class="hud-label text-sky-500">FRAMEWORK</p>
-          <h3 class="mt-3 font-display text-lg font-semibold text-cream-100">{{ activeProject.stack.includes('Spring Boot') ? 'Spring Boot' : (activeProject.stack.includes('Angular') ? 'Angular' : activeProject.stack[1]) }}</h3>
-          <p class="mt-2 text-xs text-steel-300">Modern tooling</p>
-        </div>
-
-        <div class="chrome-card p-6 text-center" *ngIf="activeProject.highlights.length > 0">
-          <p class="hud-label text-sky-500">HIGHLIGHTS</p>
-          <div class="mt-3 flex flex-wrap gap-1.5 justify-center">
-            <span class="chrome-chip" *ngFor="let tech of activeProject.stack.slice(0, 3)">{{ tech }}</span>
-          </div>
-        </div>
-
-        <div class="chrome-card p-6 text-center">
-          <p class="hud-label text-sky-500">STATUS</p>
-          <h3 class="mt-3 font-display text-lg font-semibold text-cream-100">Completed</h3>
-          <p class="mt-2 text-xs text-steel-300">Academic / Grupal</p>
-        </div>
-      </div>
-    </section>
-
-    <hr class="my-20 border-ice-200/10" />
-
-    <!-- DETAILS -->
+    <!-- 01 / PROJECT DETAILS -->
     <section id="details">
-      <p class="hud-label text-sky-500">02 / DETAILS</p>
+      <p class="hud-label text-sky-500">01 / DETAILS</p>
       <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-cream-100 sm:text-4xl">
         Project overview
       </h2>
 
       <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
         <article class="chrome-card p-7">
-          <p class="hud-label text-sky-500">ROLE &middot; {{ activeProject.role }}</p>
-          <h3 class="mt-3 font-display text-2xl font-bold text-cream-100">
-            Your contribution
-          </h3>
-          <p class="mt-3 text-xs leading-relaxed text-steel-300">
-            Trabajo con enfoque en backend, APIs y testing. Desarrollo de funcionalidades con buenas prácticas de código.
+          <p class="hud-label text-sky-500">ROLE</p>
+          <h3 class="mt-3 font-display text-2xl font-bold text-cream-100">{{ activeProject.role }}</h3>
+          <p class="mt-2 text-xs leading-relaxed text-steel-300">
+            {{ activeProject.context }}
           </p>
         </article>
 
         <article class="chrome-card p-7">
-          <p class="hud-label text-sky-500">HIGLIGHTS</p>
-          <h3 class="mt-3 font-display text-2xl font-bold text-cream-100">
-            What was accomplished
-          </h3>
-          <ul class="mt-3 space-y-2.5 text-sm text-cream-100">
-            <li *ngFor="let item of activeProject.highlights" class="flex items-start gap-2.5">
-              <span class="mt-0.5 text-cyan-300">&#10022;</span>
-              <span>{{ item }}</span>
-            </li>
-          </ul>
+          <p class="hud-label text-sky-500">TECH STACK</p>
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            <span class="chrome-chip" *ngFor="let tech of activeProject.stack">{{ tech }}</span>
+          </div>
         </article>
+      </div>
+
+      <div class="mt-8 chrome-card p-6">
+        <p class="hud-label text-sky-500">DESCRIPTION</p>
+        <p class="mt-3 text-sm leading-relaxed text-steel-300 max-w-2xl">
+          {{ activeProject.description }}
+        </p>
+      </div>
+    </section>
+
+    <hr class="my-20 border-ice-200/10" />
+
+    <!-- 02 / HIGHLIGHTS -->
+    <section id="highlights">
+      <p class="hud-label text-sky-500">02 / HIGHLIGHTS</p>
+      <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-cream-100 sm:text-4xl">
+        What was built
+      </h2>
+
+      <ul class="mt-10 space-y-3 text-lg text-steel-300">
+        <li *ngFor="let item of activeProject.highlights" class="flex items-start gap-3">
+          <span class="mt-1 text-cyan-300 font-bold">&#10022;</span>
+          <span>{{ item }}</span>
+        </li>
+      </ul>
+    </section>
+
+    <hr class="my-20 border-ice-200/10" />
+
+    <!-- 03 / EXPLORE -->
+    <section id="explore">
+      <p class="hud-label text-sky-500">03 / EXPLORE</p>
+      <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-cream-100 sm:text-4xl">
+        More resources
+      </h2>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a *ngIf="activeProject.github" [href]="activeProject.github" target="_blank" rel="noopener" class="action-btn action-btn-primary">
+          &#8599; Source Code
+        </a>
+        <a *ngIf="activeProject.demo" [href]="activeProject.demo" target="_blank" rel="noopener" class="action-btn">
+          &#9654; Demo
+        </a>
+        <a *ngIf="activeProject.presentation" [href]="activeProject.presentation" target="_blank" rel="noopener" class="action-btn">
+          &#9654; Presentation
+        </a>
       </div>
     </section>
 
