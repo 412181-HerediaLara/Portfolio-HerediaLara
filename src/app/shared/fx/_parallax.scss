@@ -1,0 +1,11 @@
+.hero-card-inner img {
+  translate: calc(var(--parallax-x, 0) * 12px) calc(var(--parallax-y, 0) * 12px);
+  transition: translate 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-card-inner img {
+    translate: none;
+    transition: none;
+  }
+}

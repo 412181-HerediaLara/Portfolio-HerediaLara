@@ -1,0 +1,71 @@
+// Efecto holográfico de tarjetas. Adaptado de "Transparent Holographic Credit Card"
+// de Simey (https://codepen.io/simeydotme/pen/PrQKgoM), licencia MIT.
+// Versión propia con tokens de la paleta y variables de puntero.
+
+.chrome-card.fx-holo {
+  transition: border-color 0.3s ease, transform 0.18s ease-out, box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.chrome-card.fx-holo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transform: none;
+  background:
+    linear-gradient(
+      115deg,
+      transparent 18%,
+      color-mix(in srgb, var(--ice-200) 36%, transparent) 34%,
+      color-mix(in srgb, var(--cyan-300) 32%, transparent) 45%,
+      color-mix(in srgb, var(--cream-100) 26%, transparent) 53%,
+      color-mix(in srgb, var(--periwinkle-300) 32%, transparent) 63%,
+      transparent 82%
+    ),
+    repeating-linear-gradient(
+      60deg,
+      color-mix(in srgb, var(--ice-200) 10%, transparent) 0 6px,
+      transparent 6px 12px
+    );
+  background-size: 220% 220%, auto;
+  background-position: var(--holo-px, 50%) var(--holo-py, 50%), center;
+  mix-blend-mode: screen;
+  transition: opacity 0.25s ease, background-position 0.12s ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chrome-card.fx-holo:hover {
+    transform: perspective(900px) rotateX(var(--holo-ry, 0deg)) rotateY(var(--holo-rx, 0deg)) translateY(-4px);
+  }
+
+  .chrome-card.fx-holo:hover::after {
+    opacity: var(--holo-op, 0.6);
+    transform: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .chrome-card.fx-holo::after {
+    opacity: 0.16;
+    background-position: 68% 22%, center;
+  }
+
+  .chrome-card.fx-holo:hover::after {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chrome-card.fx-holo,
+  .chrome-card.fx-holo::after {
+    transition: none;
+  }
+
+  .chrome-card.fx-holo:hover {
+    transform: translateY(-4px);
+  }
+}

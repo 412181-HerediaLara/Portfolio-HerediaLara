@@ -3,14 +3,13 @@
   <ng-container *ngIf="!activeProject">
     <p class="hud-label animate-fade-up flex items-center gap-2 text-sky-500">
       <span class="status-dot"></span>
-      02 / SELECTED WORK
+      {{ lang.t('proj.indexLabel') }}
     </p>
-    <h1 class="animate-fade-up delay-1 mt-4 font-display text-4xl font-bold leading-tight tracking-tight text-cream-100 sm:text-5xl lg:text-6xl">
-      Academic Projects
+    <h1 class="animate-fade-up delay-1 mt-4 font-display text-3xl font-bold tracking-tight text-cream-100 sm:text-4xl lg:text-5xl">
+      {{ lang.t('proj.indexTitle') }}
     </h1>
-    <p class="animate-fade-up delay-2 mt-4 max-w-xl text-sm leading-relaxed text-steel-300 sm:text-base">
-      Seleccion&aacute; un proyecto para explorar el detalle completo, el rol que cumpl&iacute;,
-      las decisiones t&eacute;cnicas y los enlaces al c&oacute;digo o demos.
+    <p class="animate-fade-up delay-2 mt-4 max-w-xl text-base leading-relaxed text-steel-300">
+      {{ lang.t('proj.indexIntro') }}
     </p>
 
     <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -18,10 +17,11 @@
         *ngFor="let project of projects; let i = index"
         [routerLink]="['/projects', project.slug]"
         class="chrome-card animate-fade-up group block overflow-hidden p-5 no-underline"
+        appHolo
         [ngClass]="'delay-' + (i + 1)"
       >
         <div class="project-banner" [ngClass]="project.bannerClass">
-          <span class="hud-label text-[10px] text-ice-200/90">{{ project.code }}</span>
+          <span class="hud-label text-xs text-ice-200/90">{{ lang.pick(project.code) }}</span>
           <img
             src="/assets/chrome-sparkle.jpg"
             alt=""
@@ -29,18 +29,18 @@
           />
         </div>
         <div class="px-1 pb-1 pt-5">
-          <p class="hud-label text-[10px] text-sky-500">{{ project.tag }}</p>
-          <h2 class="mt-2 font-display text-2xl font-bold text-cream-100 transition-colors group-hover:text-cyan-300">
-            {{ project.title }}
+          <p class="hud-label text-xs text-sky-500">{{ lang.pick(project.tag) }}</p>
+          <h2 class="mt-2 font-display text-xl font-medium text-cream-100 transition-colors group-hover:text-cyan-300 sm:text-2xl">
+            {{ lang.pick(project.title) }}
           </h2>
-          <p class="mt-2 text-xs leading-relaxed text-steel-300">
-            {{ project.description }}
+          <p class="mt-2 text-base leading-relaxed text-steel-300">
+            {{ lang.pick(project.description) }}
           </p>
           <div class="mt-5 flex flex-wrap gap-1.5">
             <span class="chrome-chip" *ngFor="let tech of project.stack">{{ tech }}</span>
           </div>
-          <p class="mt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-ice-200 transition-colors group-hover:text-cyan-300">
-            Ver detalle &#8599;
+          <p class="mt-5 font-mono text-xs uppercase tracking-[0.08em] text-ice-200 transition-colors group-hover:text-cyan-300">
+            {{ lang.t('proj.seeDetail') }}
           </p>
         </div>
       </a>
@@ -50,7 +50,7 @@
   <!-- AULAQUEST FULL CASE STUDY (/projects/aula-quest) -->
   <ng-container *ngIf="activeProject?.slug === 'aula-quest'">
     <a routerLink="/projects" class="back-link mb-8 inline-flex items-center gap-2">
-      &larr; Volver a proyectos
+      {{ lang.t('proj.back') }}
     </a>
 
     <!-- Hero -->
@@ -58,34 +58,32 @@
       <div class="md:col-span-7 lg:col-span-8">
         <p class="hud-label animate-fade-up flex items-center gap-2 text-sky-500">
           <span class="status-dot"></span>
-          SELECTED WORK &middot; AI ENGINEERING
+          {{ lang.t('proj.selectedAi') }}
         </p>
 
-        <h1 class="animate-fade-up delay-1 mt-4 font-display text-5xl font-bold leading-[0.98] tracking-tight sm:text-6xl lg:text-7xl">
+        <h1 class="animate-fade-up delay-1 mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
           <span class="text-cream-100">Aula</span><br />
           <span class="text-cream-100">Quest</span><span class="text-cyan-300">.</span>
         </h1>
 
-        <p class="animate-fade-up delay-2 mt-6 max-w-xl text-sm leading-relaxed text-steel-300 sm:text-base">
-          Proyecto grupal en un curso de 100 alumnos en equipos de 10 por microservicio.
-          Fui responsable del microservicio de LLM: ingesta multiformato, recuperaci&oacute;n de
-          contexto (RAG) con embeddings locales (e5-base, ONNX) y experiencias de IA contextual.
+        <p class="animate-fade-up delay-2 mt-6 max-w-xl text-base leading-relaxed text-steel-300">
+          {{ lang.t('au.intro') }}
         </p>
 
-        <div class="animate-fade-up delay-3 mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[0.12em]">
-          <span class="text-steel-300/70">ROLE <strong class="ml-1 font-medium text-cream-100">BACKEND DEVELOPER &middot; AI/LLM</strong></span>
-          <span class="text-steel-300/70">PROJECT <strong class="ml-1 font-medium text-cream-100">UTN FRC &middot; INTEGRATIVE PROJECT</strong></span>
+        <div class="animate-fade-up delay-3 mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-[0.08em]">
+          <span class="text-steel-300/80">{{ lang.t('proj.roleLabel') }} <strong class="ml-1 font-medium text-cream-100">{{ lang.t('au.roleValue') }}</strong></span>
+          <span class="text-steel-300/80">{{ lang.t('proj.projectLabel') }} <strong class="ml-1 font-medium text-cream-100">{{ lang.t('au.projectValue') }}</strong></span>
         </div>
 
         <div class="animate-fade-up delay-4 mt-8 flex flex-wrap gap-3">
           <a href="https://youtu.be/KdUW7zKKMUc" target="_blank" rel="noopener" class="action-btn action-btn-primary">
-            &#9654; Demo 3 Min
+            {{ lang.t('au.demo') }}
           </a>
           <a href="https://youtu.be/gnN83pAGz1g" target="_blank" rel="noopener" class="action-btn">
-            &#9654; Presentaci&oacute;n 40 Min
+            {{ lang.t('au.presentation') }}
           </a>
           <a href="https://github.com/412181-HerediaLara/AulaQuest-LLM-microservice" target="_blank" rel="noopener" class="action-btn">
-            GitHub Repository &#8599;
+            {{ lang.t('au.repo') }}
           </a>
         </div>
       </div>
@@ -95,99 +93,92 @@
       </div>
     </section>
 
-    <hr class="my-20 border-ice-200/10" />
+    <hr class="my-20 border-periwinkle-300/20" />
 
-    <!-- 01 / THE PRODUCT -->
+    <!-- 01 / EL PRODUCTO -->
     <section id="overview">
       <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p class="hud-label text-sky-500">01 / THE PRODUCT</p>
-          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-cream-100 sm:text-4xl">
-            Learning becomes an adventure.
+          <p class="hud-label text-sky-500">{{ lang.t('au.productLabel') }}</p>
+          <h2 class="mt-2 font-display text-2xl font-medium tracking-tight text-cream-100 sm:text-3xl">
+            {{ lang.t('au.productTitle') }}
           </h2>
         </div>
-        <p class="max-w-sm text-xs leading-relaxed text-steel-300">
-          AulaQuest conecta la experiencia de estudiantes, docentes e instituciones en una plataforma
-          educativa gamificada, con IA integrada en los flujos de aprendizaje.
+        <p class="max-w-sm text-base leading-relaxed text-steel-300">
+          {{ lang.t('au.productIntro') }}
         </p>
       </div>
 
       <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
         <article class="chrome-card p-6">
-          <p class="hud-label text-sky-500">01 &mdash; STUDENTS</p>
-          <h3 class="mt-3 font-display text-lg font-semibold text-cream-100">Learn by exploring</h3>
-          <p class="mt-2 text-xs leading-relaxed text-steel-300">
-            Un mapa de unidades, desaf&iacute;os y progreso. El cuaderno personal re&uacute;ne fuentes, notas
-            y asistencia inteligente para estudiar.
+          <p class="hud-label text-sky-500">{{ lang.t('au.c1Label') }}</p>
+          <h3 class="mt-3 font-display text-lg font-medium text-cream-100">{{ lang.t('au.c1Title') }}</h3>
+          <p class="mt-2 text-base leading-relaxed text-steel-300">
+            {{ lang.t('au.c1Text') }}
           </p>
           <div class="mt-5 flex flex-wrap gap-1.5">
-            <span class="chrome-chip">Notebook</span>
-            <span class="chrome-chip">AI tutor</span>
-            <span class="chrome-chip">Gamification</span>
+            <span class="chrome-chip">{{ lang.t('au.chipNotebook') }}</span>
+            <span class="chrome-chip">{{ lang.t('au.chipAiTutor') }}</span>
+            <span class="chrome-chip">{{ lang.t('au.chipGamification') }}</span>
           </div>
         </article>
 
         <article class="chrome-card p-6">
-          <p class="hud-label text-sky-500">02 &mdash; TEACHERS</p>
-          <h3 class="mt-3 font-display text-lg font-semibold text-cream-100">Teach with context</h3>
-          <p class="mt-2 text-xs leading-relaxed text-steel-300">
-            Materiales organizados por unidad, herramientas de evaluaci&oacute;n y un centro de ayuda
-            contextual para acompa&ntilde;ar la cursada.
+          <p class="hud-label text-sky-500">{{ lang.t('au.c2Label') }}</p>
+          <h3 class="mt-3 font-display text-lg font-medium text-cream-100">{{ lang.t('au.c2Title') }}</h3>
+          <p class="mt-2 text-base leading-relaxed text-steel-300">
+            {{ lang.t('au.c2Text') }}
           </p>
           <div class="mt-5 flex flex-wrap gap-1.5">
-            <span class="chrome-chip">Course content</span>
-            <span class="chrome-chip">Help center</span>
-            <span class="chrome-chip">Assessment</span>
+            <span class="chrome-chip">{{ lang.t('au.chipCourse') }}</span>
+            <span class="chrome-chip">{{ lang.t('au.chipHelp') }}</span>
+            <span class="chrome-chip">{{ lang.t('au.chipAssessment') }}</span>
           </div>
         </article>
 
         <article class="chrome-card p-6">
-          <p class="hud-label text-sky-500">03 &mdash; INSTITUTIONS</p>
-          <h3 class="mt-3 font-display text-lg font-semibold text-cream-100">See the bigger picture</h3>
-          <p class="mt-2 text-xs leading-relaxed text-steel-300">
-            Administraci&oacute;n multiorganizacional, seguimiento, alertas y control del uso de IA en
-            un entorno centralizado.
+          <p class="hud-label text-sky-500">{{ lang.t('au.c3Label') }}</p>
+          <h3 class="mt-3 font-display text-lg font-medium text-cream-100">{{ lang.t('au.c3Title') }}</h3>
+          <p class="mt-2 text-base leading-relaxed text-steel-300">
+            {{ lang.t('au.c3Text') }}
           </p>
           <div class="mt-5 flex flex-wrap gap-1.5">
-            <span class="chrome-chip">Multi-tenant</span>
-            <span class="chrome-chip">Monitoring</span>
-            <span class="chrome-chip">Governance</span>
+            <span class="chrome-chip">{{ lang.t('au.chipMulti') }}</span>
+            <span class="chrome-chip">{{ lang.t('au.chipMonitoring') }}</span>
+            <span class="chrome-chip">{{ lang.t('au.chipGovernance') }}</span>
           </div>
         </article>
       </div>
     </section>
 
-    <hr class="my-20 border-ice-200/10" />
+    <hr class="my-20 border-periwinkle-300/20" />
 
-    <!-- 02 / MY CONTRIBUTION -->
+    <!-- 02 / MI APORTE -->
     <section id="contribution">
       <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p class="hud-label text-sky-500">02 / MY CONTRIBUTION</p>
-          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-cream-100 sm:text-4xl">
-            From raw material to useful knowledge.
+          <p class="hud-label text-sky-500">{{ lang.t('au.contributionLabel') }}</p>
+          <h2 class="mt-2 font-display text-2xl font-medium tracking-tight text-cream-100 sm:text-3xl">
+            {{ lang.t('au.contributionTitle') }}
           </h2>
         </div>
-        <p class="max-w-sm text-xs leading-relaxed text-steel-300">
-          Mi foco estuvo en el microservicio LLM: construir capacidades reutilizables de ingesta,
-          recuperaci&oacute;n y asistencia contextual.
+        <p class="max-w-sm text-base leading-relaxed text-steel-300">
+          {{ lang.t('au.contributionIntro') }}
         </p>
       </div>
 
       <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
         <article class="chrome-card p-7">
-          <p class="hud-label text-sky-500">CORE CONTRIBUTION &middot; EP-09</p>
-          <h3 class="mt-3 font-display text-2xl font-bold text-cream-100">Multiformat RAG Engine</h3>
-          <p class="mt-3 text-xs leading-relaxed text-steel-300">
-            Pipeline de ingesta para archivos, im&aacute;genes, videos, links y repositorios de GitHub.
-            Embeddings locales (e5-base, ONNX) por relaci&oacute;n costo-calidad, sin l&iacute;mite de uso
-            y con los datos fuera de la nube.
+          <p class="hud-label text-sky-500">{{ lang.t('au.coreLabel') }}</p>
+          <h3 class="mt-3 font-display text-xl font-medium text-cream-100">{{ lang.t('au.coreTitle') }}</h3>
+          <p class="mt-3 text-base leading-relaxed text-steel-300">
+            {{ lang.t('au.coreText') }}
           </p>
           <div class="mt-6 flex flex-wrap gap-1.5">
             <span class="chrome-chip">e5-base</span>
             <span class="chrome-chip">ONNX</span>
             <span class="chrome-chip">OCR</span>
-            <span class="chrome-chip">Hybrid retrieval</span>
+            <span class="chrome-chip">{{ lang.t('au.chipHybrid') }}</span>
             <span class="chrome-chip">MMR</span>
             <span class="chrome-chip">pgvector</span>
           </div>
@@ -195,115 +186,113 @@
 
         <article class="chrome-card flex flex-col justify-between gap-6 p-7">
           <div>
-            <p class="hud-label text-sky-500">LEARNING EXPERIENCES</p>
-            <h3 class="mt-2 font-display text-xl font-bold text-cream-100">AI Help Center</h3>
-            <p class="mt-2 text-xs leading-relaxed text-steel-300">
-              Chatbot y centro de ayuda con plantillas, ingesta de manuales, rutas de pantalla y
-              contratos OpenAPI para integrar el servicio.
+            <p class="hud-label text-sky-500">{{ lang.t('au.learningLabel') }}</p>
+            <h3 class="mt-2 font-display text-xl font-medium text-cream-100">{{ lang.t('au.helpTitle') }}</h3>
+            <p class="mt-2 text-base leading-relaxed text-steel-300">
+              {{ lang.t('au.helpText') }}
             </p>
           </div>
 
-          <div class="border-t border-ice-200/10 pt-5">
-            <p class="hud-label text-sky-500">STUDENT EXPERIENCE</p>
-            <h3 class="mt-2 font-display text-xl font-bold text-cream-100">&ldquo;Mi cuaderno&rdquo; (NotebookLM-style)</h3>
-            <p class="mt-2 text-xs leading-relaxed text-steel-300">
-              Fuentes del curso y propias, historial, varias conversaciones, tono configurable, notas
-              y res&uacute;menes.
+          <div class="border-t border-periwinkle-300/20 pt-5">
+            <p class="hud-label text-sky-500">{{ lang.t('au.studentLabel') }}</p>
+            <h3 class="mt-2 font-display text-xl font-medium text-cream-100">{{ lang.t('au.notebookTitle') }}</h3>
+            <p class="mt-2 text-base leading-relaxed text-steel-300">
+              {{ lang.t('au.notebookText') }}
             </p>
           </div>
         </article>
       </div>
     </section>
 
-    <hr class="my-20 border-ice-200/10" />
+    <hr class="my-20 border-periwinkle-300/20" />
 
-    <!-- 03 / UNDER THE HOOD -->
+    <!-- 03 / CÓMO FUNCIONA POR DENTRO -->
     <section id="pipeline">
-      <p class="hud-label text-sky-500">03 / UNDER THE HOOD</p>
-      <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-cream-100 sm:text-4xl">
-        The knowledge pipeline.
+      <p class="hud-label text-sky-500">{{ lang.t('au.pipelineLabel') }}</p>
+      <h2 class="mt-2 font-display text-2xl font-medium tracking-tight text-cream-100 sm:text-3xl">
+        {{ lang.t('au.pipelineTitle') }}
       </h2>
 
       <div class="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <div class="chrome-card p-5 text-center">
-          <p class="hud-label text-sky-500">01 / INPUT</p>
-          <h3 class="mt-2 font-display text-sm font-semibold text-cream-100">Knowledge sources</h3>
-          <p class="mt-2 font-mono text-[10px] leading-relaxed text-steel-300">
-            PDF &middot; HTML &middot; MD &middot; GitHub &middot; Media
+          <p class="hud-label text-sky-500">{{ lang.t('au.p1Label') }}</p>
+          <h3 class="mt-2 font-display text-sm font-medium text-cream-100">{{ lang.t('au.p1Title') }}</h3>
+          <p class="mt-2 font-mono text-sm leading-relaxed text-steel-300">
+            {{ lang.t('au.p1Text') }}
           </p>
         </div>
         <div class="chrome-card p-5 text-center">
-          <p class="hud-label text-sky-500">02 / PROCESS</p>
-          <h3 class="mt-2 font-display text-sm font-semibold text-cream-100">Extraction</h3>
-          <p class="mt-2 font-mono text-[10px] leading-relaxed text-steel-300">
-            Parsing &middot; OCR &middot; Chunking
+          <p class="hud-label text-sky-500">{{ lang.t('au.p2Label') }}</p>
+          <h3 class="mt-2 font-display text-sm font-medium text-cream-100">{{ lang.t('au.p2Title') }}</h3>
+          <p class="mt-2 font-mono text-sm leading-relaxed text-steel-300">
+            {{ lang.t('au.p2Text') }}
           </p>
         </div>
         <div class="chrome-card p-5 text-center">
-          <p class="hud-label text-sky-500">03 / INDEX</p>
-          <h3 class="mt-2 font-display text-sm font-semibold text-cream-100">Embeddings &amp; index</h3>
-          <p class="mt-2 font-mono text-[10px] leading-relaxed text-steel-300">
-            e5-base &middot; ONNX &middot; pgvector &middot; FTS
+          <p class="hud-label text-sky-500">{{ lang.t('au.p3Label') }}</p>
+          <h3 class="mt-2 font-display text-sm font-medium text-cream-100">{{ lang.t('au.p3Title') }}</h3>
+          <p class="mt-2 font-mono text-sm leading-relaxed text-steel-300">
+            {{ lang.t('au.p3Text') }}
           </p>
         </div>
         <div class="chrome-card p-5 text-center">
-          <p class="hud-label text-sky-500">04 / RETRIEVE</p>
-          <h3 class="mt-2 font-display text-sm font-semibold text-cream-100">Hybrid retrieval</h3>
-          <p class="mt-2 font-mono text-[10px] leading-relaxed text-steel-300">
-            Search &middot; MMR &middot; Citations
+          <p class="hud-label text-sky-500">{{ lang.t('au.p4Label') }}</p>
+          <h3 class="mt-2 font-display text-sm font-medium text-cream-100">{{ lang.t('au.p4Title') }}</h3>
+          <p class="mt-2 font-mono text-sm leading-relaxed text-steel-300">
+            {{ lang.t('au.p4Text') }}
           </p>
         </div>
         <div class="chrome-card p-5 text-center">
-          <p class="hud-label text-sky-500">05 / DELIVER</p>
-          <h3 class="mt-2 font-display text-sm font-semibold text-cream-100">AI experiences</h3>
-          <p class="mt-2 font-mono text-[10px] leading-relaxed text-steel-300">
-            Gateway &middot; RAG &middot; Tutor &middot; Help
+          <p class="hud-label text-sky-500">{{ lang.t('au.p5Label') }}</p>
+          <h3 class="mt-2 font-display text-sm font-medium text-cream-100">{{ lang.t('au.p5Title') }}</h3>
+          <p class="mt-2 font-mono text-sm leading-relaxed text-steel-300">
+            {{ lang.t('au.p5Text') }}
           </p>
         </div>
       </div>
 
       <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
         <article class="chrome-card p-6">
-          <p class="hud-label text-sky-500">ARCHITECTURE</p>
-          <h3 class="mt-3 font-display text-lg font-semibold text-cream-100">Hexagonal design</h3>
-          <p class="mt-2 text-xs leading-relaxed text-steel-300">
-            Dominio desacoplado de Spring, casos de uso y adaptadores para persistencia, proveedores de IA y APIs.
+          <p class="hud-label text-sky-500">{{ lang.t('au.archLabel') }}</p>
+          <h3 class="mt-3 font-display text-lg font-medium text-cream-100">{{ lang.t('au.archTitle') }}</h3>
+          <p class="mt-2 text-base leading-relaxed text-steel-300">
+            {{ lang.t('au.archText') }}
           </p>
         </article>
         <article class="chrome-card p-6">
-          <p class="hud-label text-sky-500">RELIABILITY</p>
-          <h3 class="mt-3 font-display text-lg font-semibold text-cream-100">Durable async workflows</h3>
-          <p class="mt-2 text-xs leading-relaxed text-steel-300">
-            Outbox transaccional en PostgreSQL, workers con bloqueo de filas y publicaci&oacute;n a Kafka.
+          <p class="hud-label text-sky-500">{{ lang.t('au.relLabel') }}</p>
+          <h3 class="mt-3 font-display text-lg font-medium text-cream-100">{{ lang.t('au.relTitle') }}</h3>
+          <p class="mt-2 text-base leading-relaxed text-steel-300">
+            {{ lang.t('au.relText') }}
           </p>
         </article>
         <article class="chrome-card p-6">
-          <p class="hud-label text-sky-500">AI GATEWAY</p>
-          <h3 class="mt-3 font-display text-lg font-semibold text-cream-100">Controlled model access</h3>
-          <p class="mt-2 text-xs leading-relaxed text-steel-300">
-            Resoluci&oacute;n de modelo por funci&oacute;n, cuotas, guardrails, timeouts, reintentos y trazabilidad.
+          <p class="hud-label text-sky-500">{{ lang.t('au.gatewayLabel') }}</p>
+          <h3 class="mt-3 font-display text-lg font-medium text-cream-100">{{ lang.t('au.gatewayTitle') }}</h3>
+          <p class="mt-2 text-base leading-relaxed text-steel-300">
+            {{ lang.t('au.gatewayText') }}
           </p>
         </article>
       </div>
     </section>
 
-    <hr class="my-20 border-ice-200/10" />
+    <hr class="my-20 border-periwinkle-300/20" />
 
-    <!-- 04 / EXPLORE -->
+    <!-- 04 / EXPLORAR -->
     <section id="explore">
-      <p class="hud-label text-sky-500">04 / EXPLORE</p>
-      <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-cream-100 sm:text-4xl">
-        More about AulaQuest.
+      <p class="hud-label text-sky-500">{{ lang.t('au.exploreLabel') }}</p>
+      <h2 class="mt-2 font-display text-2xl font-medium tracking-tight text-cream-100 sm:text-3xl">
+        {{ lang.t('au.exploreTitle') }}
       </h2>
       <div class="mt-6 flex flex-wrap gap-3">
         <a href="https://github.com/412181-HerediaLara/AulaQuest-LLM-microservice" target="_blank" rel="noopener" class="action-btn action-btn-primary">
-          &#8599; Source Code (LLM Microservice)
+          {{ lang.t('au.sourceButton') }}
         </a>
         <a href="https://youtu.be/KdUW7zKKMUc" target="_blank" rel="noopener" class="action-btn">
-          &#9654; 3-Min Product Demo
+          {{ lang.t('au.demoButton') }}
         </a>
         <a href="https://youtu.be/gnN83pAGz1g" target="_blank" rel="noopener" class="action-btn">
-          &#9654; Full Presentation &middot; 40 Min
+          {{ lang.t('au.presButton') }}
         </a>
       </div>
     </section>
@@ -312,33 +301,33 @@
   <!-- OTHER PROJECT DETAIL VIEW (/projects/:slug) -->
   <ng-container *ngIf="activeProject && activeProject.slug !== 'aula-quest'">
     <a routerLink="/projects" class="back-link mb-8 inline-flex items-center gap-2">
-      &larr; Volver a proyectos
+      {{ lang.t('proj.back') }}
     </a>
 
     <section class="grid grid-cols-1 items-center gap-12 md:grid-cols-12">
       <div class="md:col-span-7 lg:col-span-8">
         <p class="hud-label animate-fade-up flex items-center gap-2 text-sky-500">
           <span class="status-dot"></span>
-          SELECTED WORK &middot; {{ activeProject.tag }}
+          {{ lang.t('proj.selected') }}{{ lang.pick(activeProject.tag) }}
         </p>
 
-        <h1 class="animate-fade-up delay-1 font-display text-4xl font-bold leading-tight text-cream-100 sm:text-5xl">
-          <span class="block sm:inline">{{ activeProject.code }}</span>
-          <span class="block sm:inline text-cyan-300"> {{ activeProject.title }}</span>
+        <h1 class="animate-fade-up delay-1 mt-4 font-display text-3xl font-bold text-cream-100 sm:text-4xl lg:text-5xl">
+          <span class="block sm:inline">{{ lang.pick(activeProject.code) }}</span>
+          <span class="block text-cyan-300 sm:inline"> {{ lang.pick(activeProject.title) }}</span>
         </h1>
 
-        <p class="animate-fade-up delay-2 mt-6 max-w-xl text-sm leading-relaxed text-steel-300 sm:text-base">
-          {{ activeProject.description }}
+        <p class="animate-fade-up delay-2 mt-6 max-w-xl text-base leading-relaxed text-steel-300">
+          {{ lang.pick(activeProject.description) }}
         </p>
 
-        <div class="animate-fade-up delay-3 mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[0.12em]">
-          <span class="text-steel-300/70">ROLE <strong class="ml-1 font-medium text-cream-100">{{ activeProject.role }}</strong></span>
-          <span class="text-steel-300/70">PROJECT <strong class="ml-1 font-medium text-cream-100">{{ activeProject.context }}</strong></span>
+        <div class="animate-fade-up delay-3 mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-[0.08em]">
+          <span class="text-steel-300/80">{{ lang.t('proj.roleLabel') }} <strong class="ml-1 font-medium text-cream-100">{{ lang.pick(activeProject.role) }}</strong></span>
+          <span class="text-steel-300/80">{{ lang.t('proj.projectLabel') }} <strong class="ml-1 font-medium text-cream-100">{{ lang.pick(activeProject.context) }}</strong></span>
         </div>
 
         <div class="animate-fade-up delay-4 mt-8 flex flex-wrap gap-3">
           <a *ngIf="activeProject.demo" [href]="activeProject.demo" target="_blank" rel="noopener" class="action-btn action-btn-primary">
-            &#9654; Demo 3 Min
+            {{ lang.t('pd.demoButton') }}
           </a>
           <a *ngIf="activeProject.github" [href]="activeProject.github" target="_blank" rel="noopener" class="action-btn">
             GitHub &#8599;
@@ -351,26 +340,26 @@
       </div>
     </section>
 
-    <hr class="my-20 border-ice-200/10" />
+    <hr class="my-20 border-periwinkle-300/20" />
 
-    <!-- 01 / PROJECT DETAILS -->
+    <!-- 01 / DETALLES -->
     <section id="details">
-      <p class="hud-label text-sky-500">01 / DETAILS</p>
-      <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-cream-100 sm:text-4xl">
-        Project overview
+      <p class="hud-label text-sky-500">{{ lang.t('pd.detailsLabel') }}</p>
+      <h2 class="mt-2 font-display text-2xl font-medium tracking-tight text-cream-100 sm:text-3xl">
+        {{ lang.t('pd.detailsTitle') }}
       </h2>
 
       <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
         <article class="chrome-card p-7">
-          <p class="hud-label text-sky-500">ROLE</p>
-          <h3 class="mt-3 font-display text-2xl font-bold text-cream-100">{{ activeProject.role }}</h3>
-          <p class="mt-2 text-xs leading-relaxed text-steel-300">
-            {{ activeProject.context }}
+          <p class="hud-label text-sky-500">{{ lang.t('proj.roleLabel') }}</p>
+          <h3 class="mt-3 font-display text-xl font-medium text-cream-100">{{ lang.pick(activeProject.role) }}</h3>
+          <p class="mt-2 text-base leading-relaxed text-steel-300">
+            {{ lang.pick(activeProject.context) }}
           </p>
         </article>
 
         <article class="chrome-card p-7">
-          <p class="hud-label text-sky-500">TECH STACK</p>
+          <p class="hud-label text-sky-500">{{ lang.t('pd.stackLabel') }}</p>
           <div class="mt-3 flex flex-wrap gap-1.5">
             <span class="chrome-chip" *ngFor="let tech of activeProject.stack">{{ tech }}</span>
           </div>
@@ -378,75 +367,54 @@
       </div>
 
       <div class="mt-8 chrome-card p-6">
-        <p class="hud-label text-sky-500">DESCRIPTION</p>
-        <p class="mt-3 text-sm leading-relaxed text-steel-300 max-w-2xl">
-          {{ activeProject.description }}
+        <p class="hud-label text-sky-500">{{ lang.t('pd.descLabel') }}</p>
+        <p class="mt-3 max-w-2xl text-base leading-relaxed text-steel-300">
+          {{ lang.pick(activeProject.description) }}
         </p>
       </div>
     </section>
 
-    <hr class="my-20 border-ice-200/10" />
+    <hr class="my-20 border-periwinkle-300/20" />
 
-    <!-- 02 / HIGHLIGHTS -->
+    <!-- 02 / DESTACADOS -->
     <section id="highlights">
-      <p class="hud-label text-sky-500">02 / HIGHLIGHTS</p>
-      <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-cream-100 sm:text-4xl">
-        What was built
+      <p class="hud-label text-sky-500">{{ lang.t('pd.highlightsLabel') }}</p>
+      <h2 class="mt-2 font-display text-2xl font-medium tracking-tight text-cream-100 sm:text-3xl">
+        {{ lang.t('pd.highlightsTitle') }}
       </h2>
 
-      <ul class="mt-10 space-y-3 text-lg text-steel-300">
+      <ul class="mt-10 space-y-3 text-base leading-relaxed text-steel-300 sm:text-lg">
         <li *ngFor="let item of activeProject.highlights" class="flex items-start gap-3">
-          <span class="mt-1 text-cyan-300 font-bold">&#10022;</span>
-          <span>{{ item }}</span>
+          <span class="mt-1 font-bold text-cyan-300">&#10022;</span>
+          <span>{{ lang.pick(item) }}</span>
         </li>
       </ul>
     </section>
 
-    <hr class="my-20 border-ice-200/10" />
+    <hr class="my-20 border-periwinkle-300/20" />
 
-    <!-- 03 / EXPLORE -->
+    <!-- 03 / EXPLORAR -->
     <section id="explore">
-      <p class="hud-label text-sky-500">03 / EXPLORE</p>
-      <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-cream-100 sm:text-4xl">
-        More resources
+      <p class="hud-label text-sky-500">{{ lang.t('pd.exploreLabel') }}</p>
+      <h2 class="mt-2 font-display text-2xl font-medium tracking-tight text-cream-100 sm:text-3xl">
+        {{ lang.t('pd.exploreTitle') }}
       </h2>
       <div class="mt-6 flex flex-wrap gap-3">
         <a *ngIf="activeProject.github" [href]="activeProject.github" target="_blank" rel="noopener" class="action-btn action-btn-primary">
-          &#8599; Source Code
+          {{ lang.t('pd.sourceButton') }}
         </a>
         <a *ngIf="activeProject.demo" [href]="activeProject.demo" target="_blank" rel="noopener" class="action-btn">
-          &#9654; Demo
+          {{ lang.t('pd.demoButton') }}
         </a>
         <a *ngIf="activeProject.presentation" [href]="activeProject.presentation" target="_blank" rel="noopener" class="action-btn">
-          &#9654; Presentation
-        </a>
-      </div>
-    </section>
-
-    <hr class="my-20 border-ice-200/10" />
-
-    <!-- EXPLORE -->
-    <section id="explore">
-      <p class="hud-label text-sky-500">03 / EXPLORE</p>
-      <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-cream-100 sm:text-4xl">
-        More about this project.
-      </h2>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a *ngIf="activeProject.github" [href]="activeProject.github" target="_blank" rel="noopener" class="action-btn action-btn-primary">
-          &#8599; Source Code
-        </a>
-        <a *ngIf="activeProject.demo" [href]="activeProject.demo" target="_blank" rel="noopener" class="action-btn">
-          &#9654; Demo
-        </a>
-        <a *ngIf="activeProject.presentation" [href]="activeProject.presentation" target="_blank" rel="noopener" class="action-btn">
-          &#9654; Presentation &middot; 40 Min
+          {{ lang.t('pd.presButton') }}
         </a>
       </div>
     </section>
   </ng-container>
 
-  <footer class="mt-16 flex flex-col justify-between gap-2 border-t border-ice-200/10 pt-6 font-mono text-[10px] uppercase tracking-[0.14em] text-steel-300/60 sm:flex-row">
-    <span>LARA JAZMIN HEREDIA &middot; SOFTWARE DEVELOPMENT PORTFOLIO</span>
-    <span>JAVA &middot; AI/LLM &middot; BACKEND ENGINEERING <span class="text-cyan-300">&#10022;</span></span>
+  <footer class="site-footer">
+    <span>{{ lang.t('footer.projects') }}</span>
+    <span>{{ lang.t('footer.right') }} <span class="text-periwinkle-300">&#10022;</span></span>
   </footer>
 </div>

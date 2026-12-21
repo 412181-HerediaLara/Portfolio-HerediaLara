@@ -8,40 +8,48 @@
 
     <div class="nav-links">
       <a routerLink="/" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-        Overview
+        {{ lang.t('nav.home') }}
       </a>
       <a routerLink="/projects" class="nav-link" routerLinkActive="active">
-        Projects
-      </a>
-      <a routerLink="/about" class="nav-link" routerLinkActive="active">
-        About
-      </a>
-      <a routerLink="/contact" class="nav-link" routerLinkActive="active">
-        Contact
+        {{ lang.t('nav.projects') }}
       </a>
     </div>
 
-    <span class="nav-meta">CASE 01 / 2026</span>
+    <div class="nav-actions">
+      <span class="nav-meta">{{ lang.t('nav.meta') }}</span>
 
-    <button class="nav-toggle" (click)="toggleMenu()" aria-label="Toggle menu">
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
-      </svg>
-    </button>
+      <div class="lang-switch" role="group" [attr.aria-label]="lang.t('nav.langLabel')">
+        <button
+          type="button"
+          class="lang-option"
+          [class.active]="lang.language() === 'es'"
+          [attr.aria-pressed]="lang.language() === 'es'"
+          (click)="lang.setLanguage('es')"
+        >ES</button>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <button
+          type="button"
+          class="lang-option"
+          [class.active]="lang.language() === 'en'"
+          [attr.aria-pressed]="lang.language() === 'en'"
+          (click)="lang.setLanguage('en')"
+        >EN</button>
+      </div>
+
+      <button class="nav-toggle" (click)="toggleMenu()" [attr.aria-label]="lang.t('nav.menuLabel')">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
   </div>
 
   <div class="mobile-menu" *ngIf="menuOpen()">
     <a routerLink="/" class="mobile-link" (click)="toggleMenu()" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-      Overview
+      {{ lang.t('nav.home') }}
     </a>
     <a routerLink="/projects" class="mobile-link" (click)="toggleMenu()" routerLinkActive="active">
-      Projects
-    </a>
-    <a routerLink="/about" class="mobile-link" (click)="toggleMenu()" routerLinkActive="active">
-      About
-    </a>
-    <a routerLink="/contact" class="mobile-link" (click)="toggleMenu()" routerLinkActive="active">
-      Contact
+      {{ lang.t('nav.projects') }}
     </a>
   </div>
 </nav>

@@ -1,0 +1,42 @@
+/* Adapted from "Animated Film Grain Effect" by Ooblek
+   https://codepen.io/ooblek/pen/vYxYomx
+   MIT License — Copyright (c) 2026 Ooblek */
+
+.fx-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  contain: strict;
+}
+
+.fx-grain::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  height: 300%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  animation: none;
+}
+
+.fx-grain--animated::after {
+  animation: fx-grain-shift 8s steps(10) infinite;
+}
+
+@keyframes fx-grain-shift {
+  0%, 100% { transform: translate(0, 0); }
+  10%, 30%, 50%, 70%, 90% { transform: translate(-5%, -10%); }
+  20%, 40%, 60%, 80% { transform: translate(-15%, -20%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-grain--animated::after {
+    animation: none;
+  }
+}

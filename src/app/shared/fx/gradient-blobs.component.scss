@@ -1,0 +1,55 @@
+/* Adapted from "Generative Gradient Blobs" by Yoav Kadosh
+   https://codepen.io/ykadosh/pen/XWqKyqg
+   MIT License — Copyright (c) 2026 Yoav Kadosh */
+
+:host {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  opacity: 0.42;
+  mix-blend-mode: screen;
+}
+
+:host(.fx-blobs--contact) {
+  opacity: 0.34;
+}
+
+.fx-blobs__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.fx-blobs__orb {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fx-blobs-move var(--duration, 18s) ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes fx-blobs-move {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(var(--tx, 0px), var(--ty, 0px));
+  }
+}
+
+@media (max-width: 767px) {
+  :host {
+    opacity: 0.3;
+  }
+
+  .fx-blobs__orb:nth-child(n + 6) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-blobs__orb {
+    animation: none;
+  }
+}

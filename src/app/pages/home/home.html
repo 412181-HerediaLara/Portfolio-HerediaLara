@@ -1,50 +1,56 @@
 <div class="mx-auto max-w-[1120px] px-6 pb-16 pt-12 md:pt-20">
   <!-- HERO -->
-  <section class="grid grid-cols-1 items-center gap-12 md:grid-cols-12">
+  <section class="decor-host grid grid-cols-1 items-center gap-12 md:grid-cols-12">
+    <div class="decor-layer" aria-hidden="true">
+      <app-gradient-blobs class="fx-blobs--hero" />
+      <app-shooting-stars class="fx-stars--hero" />
+      <app-sparkles />
+      <app-halftone />
+      <app-pixel-stars [variant]="1" />
+    </div>
     <div class="md:col-span-7 lg:col-span-8">
       <p class="hud-label animate-fade-up flex items-center gap-2 text-sky-500">
         <span class="status-dot"></span>
-        SOFTWARE DEVELOPER / TRAINEE &middot; JUNIOR
+        {{ lang.t('hero.role') }}
       </p>
 
-      <h1 class="animate-fade-up delay-1 mt-5 font-display text-5xl font-bold leading-[0.98] tracking-tight text-cream-100 sm:text-6xl lg:text-7xl">
-        Hi, I'm Lara.<br />
-        I build things for<br />
-        the digital world.
+      <h1 class="animate-fade-up delay-1 mt-5 font-display text-4xl font-bold leading-tight tracking-tight text-cream-100 sm:text-5xl lg:text-6xl">
+        {{ lang.t('hero.title1') }}<br />
+        {{ lang.t('hero.title2') }}<br />
+        {{ lang.t('hero.title3') }}
       </h1>
 
-      <p class="animate-fade-up delay-2 mt-6 max-w-lg text-sm leading-relaxed text-steel-300 sm:text-base">
-        Estudiante de Programaci&oacute;n en UTN C&oacute;rdoba (cursado finalizado, etapa de tesis).
-        Desarrollo software con curiosidad, criterio y foco en backend e IA aplicada.
+      <p class="animate-fade-up delay-2 mt-6 max-w-lg text-base leading-relaxed text-steel-300">
+        {{ lang.t('hero.subtitle') }}
       </p>
 
       <div class="animate-fade-up delay-3 mt-8 flex flex-wrap items-center gap-4">
         <a routerLink="/projects" class="cta-primary">
-          View Projects <span aria-hidden="true">&#8599;</span>
+          {{ lang.t('hero.projects') }} <span aria-hidden="true">&#8599;</span>
         </a>
-        <a routerLink="/contact" class="cta-ghost">
-          Contact Me <span aria-hidden="true">&#8599;</span>
+        <a routerLink="/" fragment="contact" class="cta-ghost">
+          {{ lang.t('hero.contact') }} <span aria-hidden="true">&#8599;</span>
         </a>
       </div>
 
-      <p class="animate-fade-up delay-4 mt-14 font-mono text-[10px] tracking-[0.18em] text-steel-300/60">
-        SCROLL TO EXPLORE &darr;
+      <p class="animate-fade-up delay-4 mt-14 font-mono text-xs tracking-[0.08em] text-steel-300">
+        {{ lang.t('hero.scroll') }}
       </p>
     </div>
 
     <!-- Collectible Chrome Sparkle Card -->
     <div class="animate-fade-up delay-2 flex justify-center md:col-span-5 md:justify-end lg:col-span-4">
-      <div class="hero-card">
+      <div class="hero-card" appParallax>
         <div class="hero-card-inner">
           <img
             src="/assets/chrome-sparkle.jpg"
             alt="Destello cromado"
             class="animate-sparkle h-36 w-36 object-contain mix-blend-screen"
           />
-          <div class="mt-auto flex w-full items-center justify-between pt-6 font-mono text-[10px] tracking-[0.14em] text-ice-200/80">
+          <div class="mt-auto flex w-full items-center justify-between gap-2 pt-6 font-mono text-xs tracking-[0.08em] text-ice-200/80">
             <span class="flex items-center gap-1.5">
               <span class="status-dot"></span>
-              SYSTEM ONLINE
+              {{ lang.t('hero.online') }}
             </span>
             <span>00:00</span>
           </div>
@@ -53,62 +59,98 @@
     </div>
   </section>
 
-  <hr class="my-20 border-ice-200/10" />
+  <hr class="my-20 border-periwinkle-300/20" />
 
-  <!-- 01 / ABOUT -->
-  <section id="about" class="grid grid-cols-1 items-start gap-8 md:grid-cols-12">
-    <div class="md:col-span-7">
-      <p class="hud-label text-sky-500">01 / ABOUT</p>
-      <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-cream-100 sm:text-4xl">
-        A little about me
-      </h2>
-      <p class="mt-4 max-w-lg text-sm leading-relaxed text-steel-300">
-        Termin&eacute; el cursado de la Tecnicatura en Programaci&oacute;n en la Universidad
-        Tecnol&oacute;gica Nacional (Facultad Regional C&oacute;rdoba) y actualmente estoy en la etapa
-        final de tesis. Trabajo en proyectos acad&eacute;micos combinando Java, Spring Boot, Angular
-        e IA aplicada.
-      </p>
+  <!-- 01 / SOBRE MÍ -->
+  <section id="about">
+    <p class="hud-label text-sky-500">{{ lang.t('about.label') }}</p>
+
+    <div class="mt-6 grid grid-cols-1 items-center gap-10 md:grid-cols-12">
+      <div class="md:col-span-8">
+        <h2 class="font-display text-3xl font-medium tracking-tight text-cream-100 sm:text-4xl">
+          {{ lang.t('about.title') }}
+        </h2>
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-steel-300">
+          {{ lang.t('about.p1a') }}<strong class="font-semibold text-cream-100">Lara Jazm&iacute;n Heredia</strong>{{ lang.t('about.p1b') }}
+        </p>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-steel-300">
+          {{ lang.t('about.p2') }}
+        </p>
+      </div>
+
+      <div class="flex justify-center md:col-span-4 md:justify-end">
+        <div class="about-photo rounded-2xl border border-periwinkle-300/30 bg-ink-800/70 p-2.5">
+          <img
+            src="/assets/lara-profile.jpg"
+            alt="Lara Jazmín Heredia"
+            class="about-photo-img h-56 w-56 rounded-xl object-cover"
+          />
+        </div>
+      </div>
     </div>
 
-    <div class="md:col-span-5">
-      <div class="chrome-card p-6">
-        <p class="hud-label text-sky-500">CURRENTLY EXPLORING</p>
-        <ul class="mt-4 space-y-2.5 text-sm text-cream-100">
-          <li class="flex items-center gap-2.5">
-            <span class="text-cyan-300">&#10022;</span> Backend systems &amp; RAG/LLM
-          </li>
-          <li class="flex items-center gap-2.5">
-            <span class="text-cyan-300">&#10022;</span> Frontend experiences
-          </li>
-          <li class="flex items-center gap-2.5">
-            <span class="text-cyan-300">&#10022;</span> Testing &amp; clean code
-          </li>
+    <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+      <article class="chrome-card p-6">
+        <p class="hud-label text-sky-500">{{ lang.t('about.expLabel') }}</p>
+        <h3 class="mt-3 font-display text-xl font-medium text-cream-100">{{ lang.t('about.expTitle') }}</h3>
+        <p class="mt-2 text-base leading-relaxed text-steel-300">
+          {{ lang.t('about.expText') }}
+        </p>
+      </article>
+
+      <article class="chrome-card p-6">
+        <p class="hud-label text-sky-500">{{ lang.t('about.processLabel') }}</p>
+        <h3 class="mt-3 font-display text-xl font-medium text-cream-100">{{ lang.t('about.processTitle') }}</h3>
+        <p class="mt-2 font-serif italic text-[26px] leading-snug text-ice-200">
+          {{ lang.t('about.processPhrase') }}
+        </p>
+        <p class="mt-2 text-base leading-relaxed text-steel-300">
+          {{ lang.t('about.processText') }}
+        </p>
+      </article>
+
+      <article class="chrome-card p-6">
+        <p class="hud-label text-sky-500">{{ lang.t('about.focusLabel') }}</p>
+        <ul class="mt-3 space-y-2 text-base leading-relaxed text-cream-100">
+          <li class="flex items-start gap-2"><span class="text-cyan-300">&#10022;</span> {{ lang.t('about.focus1') }}</li>
+          <li class="flex items-start gap-2"><span class="text-cyan-300">&#10022;</span> {{ lang.t('about.focus2') }}</li>
+          <li class="flex items-start gap-2"><span class="text-cyan-300">&#10022;</span> {{ lang.t('about.focus3') }}</li>
         </ul>
+      </article>
+    </div>
+
+    <div class="chrome-card mt-8 flex flex-col items-center justify-between gap-6 p-8 sm:flex-row">
+      <div>
+        <p class="hud-label text-sky-500">{{ lang.t('about.availLabel') }}</p>
+        <p class="mt-2 font-display text-lg font-semibold leading-snug text-cream-100">
+          {{ lang.t('about.availText') }}
+        </p>
       </div>
+      <img src="/assets/chrome-star.jpg" alt="" class="animate-sparkle h-20 w-20 shrink-0 object-contain mix-blend-screen" />
     </div>
   </section>
 
-  <hr class="my-20 border-ice-200/10" />
+  <hr class="my-20 border-periwinkle-300/20" />
 
-  <!-- 02 / SELECTED WORK -->
+  <!-- 02 / PROYECTOS SELECCIONADOS -->
   <section id="work">
-    <div class="flex items-end justify-between gap-4">
+    <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p class="hud-label text-sky-500">02 / SELECTED WORK</p>
-        <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-cream-100 sm:text-4xl">
-          Selected projects
+        <p class="hud-label text-sky-500">{{ lang.t('work.label') }}</p>
+        <h2 class="mt-3 font-display text-3xl font-medium tracking-tight text-cream-100 sm:text-4xl">
+          {{ lang.t('work.title') }}
         </h2>
       </div>
-      <a routerLink="/projects" class="font-mono text-[11px] uppercase tracking-[0.14em] text-ice-200 transition-colors hover:text-cyan-300">
-        View all &#8599;
+      <a routerLink="/projects" class="font-mono text-xs uppercase tracking-[0.08em] text-ice-200 transition-colors hover:text-cyan-300">
+        {{ lang.t('work.viewAll') }}
       </a>
     </div>
 
     <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
       <!-- AulaQuest -->
-      <a routerLink="/projects/aula-quest" class="chrome-card group block overflow-hidden p-4 no-underline">
+      <a routerLink="/projects/aula-quest" class="chrome-card group block overflow-hidden p-4 no-underline" appHolo>
         <div class="project-banner banner-cobalt">
-          <span class="hud-label text-[10px] text-ice-200/90">01 / FEATURED</span>
+          <span class="hud-label text-xs text-ice-200/90">{{ lang.t('work.featured') }}</span>
           <img
             src="/assets/chrome-sparkle.jpg"
             alt=""
@@ -116,22 +158,22 @@
           />
         </div>
         <div class="px-2 pb-2 pt-5">
-          <h3 class="font-display text-lg font-bold text-cream-100 transition-colors group-hover:text-cyan-300">
+          <h3 class="font-display text-lg font-medium leading-snug text-cream-100 transition-colors group-hover:text-cyan-300">
             AulaQuest
           </h3>
-          <p class="mt-1.5 text-xs text-steel-300">
-            Plataforma educativa gamificada &middot; Microservicio LLM/RAG
+          <p class="mt-1.5 text-base leading-relaxed text-steel-300">
+            {{ lang.t('work.c1desc') }}
           </p>
-          <p class="mt-4 font-mono text-[10px] tracking-[0.1em] text-periwinkle-300">
+          <p class="mt-4 font-mono text-xs tracking-[0.08em] text-periwinkle-300">
             JAVA &middot; DOCKER &middot; RAG &middot; ONNX
           </p>
         </div>
       </a>
 
       <!-- Pokemon TCG Online -->
-      <a routerLink="/projects/pokemon-tcg" class="chrome-card group block overflow-hidden p-4 no-underline">
+      <a routerLink="/projects/pokemon-tcg" class="chrome-card group block overflow-hidden p-4 no-underline" appHolo>
         <div class="project-banner banner-cyan">
-          <span class="hud-label text-[10px] text-ice-200/90">02 / ACADEMIC</span>
+          <span class="hud-label text-xs text-ice-200/90">{{ lang.t('work.academic') }}</span>
           <img
             src="/assets/chrome-sparkle.jpg"
             alt=""
@@ -139,22 +181,22 @@
           />
         </div>
         <div class="px-2 pb-2 pt-5">
-          <h3 class="font-display text-lg font-bold text-cream-100 transition-colors group-hover:text-cyan-300">
+          <h3 class="font-display text-lg font-medium leading-snug text-cream-100 transition-colors group-hover:text-cyan-300">
             Pokemon TCG Online
           </h3>
-          <p class="mt-1.5 text-xs text-steel-300">
-            Proyecto grupal con jugabilidad online y webhooks
+          <p class="mt-1.5 text-base leading-relaxed text-steel-300">
+            {{ lang.t('work.c2desc') }}
           </p>
-          <p class="mt-4 font-mono text-[10px] tracking-[0.1em] text-periwinkle-300">
+          <p class="mt-4 font-mono text-xs tracking-[0.08em] text-periwinkle-300">
             JAVA 21 &middot; SPRING BOOT &middot; ANGULAR
           </p>
         </div>
       </a>
 
       <!-- Sistema de venta de entradas de cine -->
-      <a routerLink="/projects/cine-entradas" class="chrome-card group block overflow-hidden p-4 no-underline">
+      <a routerLink="/projects/cine-entradas" class="chrome-card group block overflow-hidden p-4 no-underline" appHolo>
         <div class="project-banner banner-indigo">
-          <span class="hud-label text-[10px] text-ice-200/90">03 / ACADEMIC</span>
+          <span class="hud-label text-xs text-ice-200/90">{{ lang.t('work.academic2') }}</span>
           <img
             src="/assets/chrome-sparkle.jpg"
             alt=""
@@ -162,13 +204,13 @@
           />
         </div>
         <div class="px-2 pb-2 pt-5">
-          <h3 class="font-display text-lg font-bold text-cream-100 transition-colors group-hover:text-cyan-300">
-            Entradas de Cine
+          <h3 class="font-display text-lg font-medium leading-snug text-cream-100 transition-colors group-hover:text-cyan-300">
+            {{ lang.t('work.c3title') }}
           </h3>
-          <p class="mt-1.5 text-xs text-steel-300">
-            Aplicaci&oacute;n web conectada a API con Entity Framework
+          <p class="mt-1.5 text-base leading-relaxed text-steel-300">
+            {{ lang.t('work.c3desc') }}
           </p>
-          <p class="mt-4 font-mono text-[10px] tracking-[0.1em] text-periwinkle-300">
+          <p class="mt-4 font-mono text-xs tracking-[0.08em] text-periwinkle-300">
             HTML &middot; CSS &middot; JS &middot; EF
           </p>
         </div>
@@ -176,13 +218,13 @@
     </div>
   </section>
 
-  <hr class="my-20 border-ice-200/10" />
+  <hr class="my-20 border-periwinkle-300/20" />
 
-  <!-- 03 / TOOLKIT -->
+  <!-- 03 / HERRAMIENTAS -->
   <section id="toolkit">
-    <p class="hud-label text-sky-500">03 / TOOLKIT</p>
-    <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-cream-100 sm:text-4xl">
-      Tools I work with
+    <p class="hud-label text-sky-500">{{ lang.t('toolkit.label') }}</p>
+    <h2 class="mt-3 font-display text-3xl font-medium tracking-tight text-cream-100 sm:text-4xl">
+      {{ lang.t('toolkit.title') }}
     </h2>
 
     <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
@@ -211,7 +253,7 @@
         SQL
       </span>
       <span class="toolkit-pill gap-2">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apachekafka/apachekafka-original.svg" alt="" class="h-4 w-4 invert" />
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apachekafka/apachekafka-original.svg" alt="" class="h-4 w-4" />
         Kafka
       </span>
       <span class="toolkit-pill gap-2">
@@ -237,26 +279,55 @@
     </div>
   </section>
 
-  <hr class="my-20 border-ice-200/10" />
+  <hr class="my-20 border-periwinkle-300/20" />
 
-  <!-- 04 / CONTACT -->
-  <section id="contact" class="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-    <div>
-      <p class="hud-label text-sky-500">04 / CONTACT</p>
-      <h2 class="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-cream-100 sm:text-4xl">
-        Have a good idea?<br />
-        Let's make it real.
-      </h2>
+  <!-- 04 / CONTACTO -->
+  <section id="contact" class="decor-host overflow-hidden rounded-[28px] px-6 py-12 md:px-10">
+    <div class="decor-layer" aria-hidden="true">
+      <app-gradient-blobs class="fx-blobs--contact" />
+      <app-shooting-stars class="fx-stars--contact" />
+      <app-sparkles [count]="2" />
+      <app-halftone />
+      <app-pixel-stars [variant]="2" />
     </div>
 
-    <div class="flex flex-wrap items-center gap-6 font-mono text-[11px] uppercase tracking-[0.14em]">
-      <a href="mailto:laraheredia2005@gmail.com" class="social-link">Email &#8599;</a>
-      <a href="https://github.com/412181-HerediaLara" target="_blank" rel="noopener" class="social-link">GitHub &#8599;</a>
-      <a href="https://www.linkedin.com/in/lara-jazmin-heredia/" target="_blank" rel="noopener" class="social-link">LinkedIn &#8599;</a>
+    <p class="hud-label text-sky-500">{{ lang.t('contact.label') }}</p>
+    <h2 class="mt-3 font-display text-3xl font-medium tracking-tight text-cream-100 sm:text-4xl">
+      {{ lang.t('contact.title1') }}<br />
+      {{ lang.t('contact.title2') }}
+    </h2>
+    <p class="mt-5 max-w-xl text-base leading-relaxed text-steel-300">
+      {{ lang.t('contact.subtitle') }}
+    </p>
+
+    <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <a href="mailto:laraheredia2005@gmail.com" class="chrome-card block p-5 no-underline">
+        <p class="hud-label text-sky-500">{{ lang.t('contact.emailLabel') }}</p>
+        <h3 class="mt-3 font-display text-lg font-medium leading-snug text-cream-100">{{ lang.t('contact.emailTitle') }}</h3>
+        <p class="mt-2 break-all font-mono text-xs leading-relaxed text-ice-200">laraheredia2005&#64;gmail.com</p>
+      </a>
+
+      <a href="tel:+543517559356" class="chrome-card block p-5 no-underline">
+        <p class="hud-label text-sky-500">{{ lang.t('contact.phoneLabel') }}</p>
+        <h3 class="mt-3 font-display text-lg font-medium leading-snug text-cream-100">{{ lang.t('contact.phoneTitle') }}</h3>
+        <p class="mt-2 font-mono text-xs leading-relaxed text-ice-200">+54 351 7559 356</p>
+      </a>
+
+      <a href="https://www.linkedin.com/in/lara-jazmin-heredia/" target="_blank" rel="noopener" class="chrome-card block p-5 no-underline">
+        <p class="hud-label text-sky-500">{{ lang.t('contact.linkedinLabel') }}</p>
+        <h3 class="mt-3 font-display text-lg font-medium leading-snug text-cream-100">{{ lang.t('contact.linkedinTitle') }}</h3>
+        <p class="mt-2 break-all font-mono text-xs leading-relaxed text-ice-200">/in/lara-jazmin-heredia</p>
+      </a>
+
+      <a href="https://github.com/412181-HerediaLara" target="_blank" rel="noopener" class="chrome-card block p-5 no-underline">
+        <p class="hud-label text-sky-500">{{ lang.t('contact.githubLabel') }}</p>
+        <h3 class="mt-3 font-display text-lg font-medium leading-snug text-cream-100">{{ lang.t('contact.githubTitle') }}</h3>
+        <p class="mt-2 break-all font-mono text-xs leading-relaxed text-ice-200">&#64;412181-HerediaLara</p>
+      </a>
     </div>
   </section>
 
-  <footer class="mt-16 border-t border-ice-200/10 pt-6 font-mono text-[10px] uppercase tracking-[0.14em] text-steel-300/60">
-    &copy; 2026 LARA JAZMIN HEREDIA &middot; MADE WITH CURIOSITY &amp; A LITTLE CHROME
+  <footer class="site-footer">
+    {{ lang.t('footer.home') }}
   </footer>
 </div>
