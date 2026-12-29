@@ -1,0 +1,115 @@
+/* Adapted from "Only CSS: Shooting Star" by Yusuke Nakaya
+   https://codepen.io/YusukeNakaya/pen/XyOaBj
+   MIT License — Copyright (c) 2026 Yusuke Nakaya */
+
+:host {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.fx-stars {
+  position: absolute;
+  inset: -40%;
+  transform: rotate(45deg);
+}
+
+.fx-star {
+  --dur: 9s;
+  --delay: 0s;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 2px;
+  animation: fx-star-shoot var(--dur) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+.fx-star:nth-child(1) { top: calc(50% - 170px); left: calc(50% - 240px); --dur: 8s; --delay: -1.6s; }
+.fx-star:nth-child(2) { top: calc(50% - 50px); left: calc(50% - 130px); --dur: 10s; --delay: -3.4s; }
+.fx-star:nth-child(3) { top: calc(50% + 50px); left: calc(50% - 40px); --dur: 9s; --delay: 5.1s; }
+.fx-star:nth-child(4) { top: calc(50% - 130px); left: calc(50% + 60px); --dur: 12s; --delay: 7.4s; }
+.fx-star:nth-child(5) { top: calc(50% + 90px); left: calc(50% + 140px); --dur: 11s; --delay: 9.6s; }
+.fx-star:nth-child(6) { top: calc(50% + 10px); left: calc(50% - 20px); --dur: 13s; --delay: 11.8s; }
+
+.fx-star__tail {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 110px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(-45deg, var(--cream-100) 0%, var(--ice-200) 22%, var(--periwinkle-300) 55%, transparent 100%);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--ice-200) 75%, transparent));
+  transform-origin: right center;
+  animation: fx-star-tail var(--dur) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+.fx-star::before,
+.fx-star::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 1px);
+  right: 0;
+  width: 30px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(-45deg, transparent, var(--periwinkle-300) 35%, var(--cream-100) 55%, transparent);
+  animation: fx-star-shine var(--dur) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+.fx-star::before {
+  transform: translateX(50%) rotate(45deg);
+}
+
+.fx-star::after {
+  transform: translateX(50%) rotate(-45deg);
+}
+
+@keyframes fx-star-shoot {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(360px); }
+}
+
+@keyframes fx-star-tail {
+  0%, 100% { transform: scaleX(0); opacity: 0; }
+  12% { opacity: 1; }
+  30% { transform: scaleX(1); opacity: 1; }
+  62% { transform: scaleX(0); opacity: 0; }
+}
+
+@keyframes fx-star-shine {
+  0%, 100% { scale: 0 1; opacity: 0; }
+  25% { opacity: 1; }
+  50% { scale: 1 1; opacity: 1; }
+  75% { scale: 0 1; opacity: 0; }
+}
+
+@media (max-width: 767px) {
+  .fx-star:nth-child(n + 5) {
+    display: none;
+  }
+
+  :host {
+    opacity: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-star,
+  .fx-star__tail,
+  .fx-star::before,
+  .fx-star::after {
+    animation: none;
+  }
+
+  .fx-star {
+    display: none;
+  }
+}

@@ -1,0 +1,55 @@
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a routerLink="/" class="nav-brand">
+      <span>LARA</span>
+      <span class="brand-star" aria-hidden="true">✦</span>
+      <span>HEREDIA</span>
+    </a>
+
+    <div class="nav-links">
+      <a routerLink="/" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        {{ lang.t('nav.home') }}
+      </a>
+      <a routerLink="/projects" class="nav-link" routerLinkActive="active">
+        {{ lang.t('nav.projects') }}
+      </a>
+    </div>
+
+    <div class="nav-actions">
+      <span class="nav-meta">{{ lang.t('nav.meta') }}</span>
+
+      <div class="lang-switch" role="group" [attr.aria-label]="lang.t('nav.langLabel')">
+        <button
+          type="button"
+          class="lang-option"
+          [class.active]="lang.language() === 'es'"
+          [attr.aria-pressed]="lang.language() === 'es'"
+          (click)="lang.setLanguage('es')"
+        >ES</button>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <button
+          type="button"
+          class="lang-option"
+          [class.active]="lang.language() === 'en'"
+          [attr.aria-pressed]="lang.language() === 'en'"
+          (click)="lang.setLanguage('en')"
+        >EN</button>
+      </div>
+
+      <button class="nav-toggle" (click)="toggleMenu()" [attr.aria-label]="lang.t('nav.menuLabel')">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" *ngIf="menuOpen()">
+    <a routerLink="/" class="mobile-link" (click)="toggleMenu()" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      {{ lang.t('nav.home') }}
+    </a>
+    <a routerLink="/projects" class="mobile-link" (click)="toggleMenu()" routerLinkActive="active">
+      {{ lang.t('nav.projects') }}
+    </a>
+  </div>
+</nav>

@@ -1,0 +1,27 @@
+:host {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fx-halftone {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 45%;
+  height: 60%;
+  background-image: radial-gradient(var(--ice-200) 1px, transparent 1px);
+  background-size: 10px 10px;
+  opacity: 0.12;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(to top left, black, transparent 75%);
+  -webkit-mask-image: linear-gradient(to top left, black, transparent 75%);
+}
+
+@media (max-width: 767px) {
+  :host {
+    display: none;
+  }
+}

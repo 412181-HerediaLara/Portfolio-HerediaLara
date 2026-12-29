@@ -1,0 +1,30 @@
+:host {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.fx-pixel-star {
+  position: absolute;
+  bottom: 12%;
+  left: 4%;
+  width: 44px;
+  height: 44px;
+  color: var(--cyan-300);
+  opacity: 0.32;
+  shape-rendering: crispEdges;
+}
+
+.fx-pixel-star--b {
+  top: 10%;
+  right: 30%;
+  bottom: auto;
+  left: auto;
+}
+
+@media (max-width: 767px) {
+  .fx-pixel-star--b {
+    display: none;
+  }
+}
