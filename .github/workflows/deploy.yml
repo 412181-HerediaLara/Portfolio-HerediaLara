@@ -28,8 +28,6 @@ jobs:
       - run: npx ng build --base-href /Portfolio-HerediaLara/
       - run: cp dist/portfolio-heredia-lara/browser/index.html dist/portfolio-heredia-lara/browser/404.html
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/portfolio-heredia-lara/browser
