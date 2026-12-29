@@ -66,11 +66,8 @@ const DICT: Record<string, Localized> = {
   'work.viewAll': { es: 'Ver todos ↗', en: 'View all ↗' },
   'work.featured': { es: '01 / DESTACADO', en: '01 / FEATURED' },
   'work.academic': { es: '02 / ACADÉMICO', en: '02 / ACADEMIC' },
-  'work.academic2': { es: '03 / ACADÉMICO', en: '03 / ACADEMIC' },
   'work.c1desc': { es: 'Plataforma educativa gamificada · Microservicio LLM/RAG', en: 'Gamified learning platform · LLM/RAG microservice' },
   'work.c2desc': { es: 'Proyecto grupal con jugabilidad online y webhooks', en: 'Group project with online gameplay and webhooks' },
-  'work.c3title': { es: 'Entradas de Cine', en: 'Cinema Tickets' },
-  'work.c3desc': { es: 'Aplicación web conectada a API con Entity Framework', en: 'Web application connected to an API with Entity Framework' },
 
   'toolkit.label': { es: '03 / HERRAMIENTAS', en: '03 / TOOLKIT' },
   'toolkit.title': { es: 'Herramientas con las que trabajo', en: 'Tools I work with' },

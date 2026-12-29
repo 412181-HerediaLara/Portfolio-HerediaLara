@@ -95,64 +95,6 @@ export class ProjectsComponent implements OnInit {
         }
       ],
       bannerClass: 'banner-cyan'
-    },
-    {
-      slug: 'cine-entradas',
-      code: { es: '03 / ACADÉMICO', en: '03 / ACADEMIC' },
-      tag: { es: 'WEB · INTEGRACIÓN DE API', en: 'WEB · API INTEGRATION' },
-      title: { es: 'Sistema de venta de entradas de cine', en: 'Cinema Ticket Sales System' },
-      subtitle: { es: 'Aplicación web conectada a API REST', en: 'Web application connected to a REST API' },
-      description: {
-        es: 'Aplicación web desarrollada con HTML, CSS y JavaScript que consume una API para la gestión de datos de funciones y entradas, integrada con Entity Framework.',
-        en: 'Web application built with HTML, CSS, and JavaScript that consumes an API to manage showtime and ticket data, integrated with Entity Framework.'
-      },
-      role: { es: 'Desarrolladora Web', en: 'Web Developer' },
-      context: { es: 'UTN FRC · Proyecto académico', en: 'UTN FRC · Academic project' },
-      stack: ['HTML', 'CSS', 'JavaScript', 'Entity Framework', 'REST API'],
-      highlights: [
-        {
-          es: 'Consumo de API REST desde el frontend con JavaScript.',
-          en: 'REST API consumption from the frontend with JavaScript.'
-        },
-        {
-          es: 'Persistencia y gestión de datos con Entity Framework.',
-          en: 'Data persistence and management with Entity Framework.'
-        },
-        {
-          es: 'Flujo completo de consulta y venta de entradas.',
-          en: 'Complete flow for ticket lookup and sales.'
-        }
-      ],
-      bannerClass: 'banner-indigo'
-    },
-    {
-      slug: 'gestion-sucursales',
-      code: { es: '04 / ACADÉMICO', en: '04 / ACADEMIC' },
-      tag: { es: 'ESCRITORIO · .NET', en: 'DESKTOP · .NET' },
-      title: { es: 'Sistema de Gestión de Sucursales', en: 'Branch Management System' },
-      subtitle: { es: 'Aplicación de escritorio (WinForms)', en: 'Desktop application (WinForms)' },
-      description: {
-        es: 'Aplicación de escritorio desarrollada con .NET Framework y programación orientada a objetos para gestionar las sucursales de un salón de belleza, incluyendo base de datos y diseño de interfaces.',
-        en: 'Desktop application built with .NET Framework and object-oriented programming to manage the branches of a beauty salon, including a database and interface design.'
-      },
-      role: { es: 'Desarrolladora de Escritorio', en: 'Desktop Developer' },
-      context: { es: 'UTN FRC · Proyecto académico', en: 'UTN FRC · Academic project' },
-      stack: ['C#', '.NET Framework', 'WinForms', 'POO', 'SQL'],
-      highlights: [
-        {
-          es: 'Gestión de sucursales de un salón de belleza.',
-          en: 'Management of the branches of a beauty salon.'
-        },
-        {
-          es: 'Modelado orientado a objetos y conexión a base de datos.',
-          en: 'Object-oriented modeling and database connection.'
-        },
-        {
-          es: 'Diseño de interfaces de escritorio en Windows Forms.',
-          en: 'Desktop interface design in Windows Forms.'
-        }
-      ],
-      bannerClass: 'banner-slate'
     }
   ];
 
